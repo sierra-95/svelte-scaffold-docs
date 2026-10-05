@@ -23,8 +23,7 @@
 		layoutStore.update(store =>{
 			store.header = {
 				...store.header,
-				link: '/',
-				imageSize: '30px',
+				href: '/',
 				contentRight: headerRightContent,
 			}
 			store.TOC = {
@@ -39,9 +38,21 @@
 
 	$effect(()=>{
 		if(browser){
-			$layoutStore.header.src = link;
-			$layoutStore.header.title = $isMobile ? '@sierra-95' : '@sierra-95/svelte-scaffold';
-			$layoutStore.content.padding = isRoot ? '0px 20px 20px 20px' : '20px';
+			layoutStore.update(store =>{
+				store.header = {
+					...store.header,
+					title: {text: $isMobile ? '@sierra-95' : '@sierra-95/svelte-scaffold'},
+					logo: {
+						...store.header.logo,
+						src: link
+					},
+				}
+				store.content = {
+					...store.content,
+					padding: isRoot ? '0px 20px 20px 20px' : '20px'
+				}
+				return store;
+			})
 		}
 	})
 
@@ -95,13 +106,13 @@
 	</button>
 {/snippet}
 {#snippet headerRightContent()}
-	<DropdownContainer top="40px" width="200px" bind:open={openMenu} dropdownTrigger={TriggerMenu}>		
+	<DropdownContainer style={{top: '40px'}}  bind:open={openMenu} dropdownTrigger={TriggerMenu}>		
 		<div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: center; padding: 0.5rem 0rem;">
 			<p style="font-size: 0.9rem;">Theme <span style="color: var(--ss-neutral);font-family:  'TrenchSlab Regular', sans-serif;">{$theme}</span></p>
 			<ButtonTheme />
 		</div>
-		<MenuItem onclick={() => window.open(resources.package.github,'_blank','noopener,noreferrer')} iconC={{name: "fa-github", bg: githubIconBg}}>Repository</MenuItem>
-		<MenuItem onclick={() => window.open(resources.package.npm,'_blank','noopener,noreferrer')} iconC={{name: "fa-brands fa-npm", bg: '#cb3837', size:'20px'}}>Package</MenuItem>
+		<MenuItem onclick={() => window.open(resources.package.github,'_blank','noopener,noreferrer')} leading={{icon: "fa-github", color: githubIconBg}}>Repository</MenuItem>
+		<MenuItem onclick={() => window.open(resources.package.npm,'_blank','noopener,noreferrer')} leading={{icon: "fa-brands fa-npm", color: '#cb3837', size:'20px'}}>Package</MenuItem>
 	</DropdownContainer>
 {/snippet}
 
