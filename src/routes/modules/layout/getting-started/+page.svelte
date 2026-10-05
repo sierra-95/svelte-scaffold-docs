@@ -60,9 +60,12 @@
                         layoutStore.update(store =>{
                             store.header = {
                                 ...store.header,
-                                title: 'your app title',
-                                link: '/', //redirect to (where) when logo is clicked
-                                src: 'https://your-logo.png',
+                                title: { text: 'Your App Title' },
+                                href: '/', //redirect to (where) when logo is clicked
+                                logo: {
+                                    ...store.header.logo,
+                                    src: 'https://your-logo.png',
+                                },
                             }
                             store.sections = sections;
                             return store;
