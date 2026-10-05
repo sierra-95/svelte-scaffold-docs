@@ -46,6 +46,7 @@ export const inputsTable = {
             'autocomplete',
             'showInput',
             'iconC',
+            'style',
             'rest'
         ],
         rows: [
@@ -61,6 +62,7 @@ export const inputsTable = {
                 { content: "type_AutoFill" },
                 { content: "true" },
                 { content: "{}" },
+                { content: "{}" },
                 { content: "...rest" }
             ],
             [
@@ -75,6 +77,7 @@ export const inputsTable = {
                 { content: "undefined" },
                 { content: "true" },
                 { content: "undefined" },
+                { content: "{}" },
                 { content: "...rest" }
             ],
             [
@@ -89,157 +92,39 @@ export const inputsTable = {
                 { content: "undefined" },
                 { content: "true" },
                 { content: "undefined" },
+                { content: "{}" },
                 { content: "...rest" }
             ],
         ]
     }
 };
-
 export const inputsStyleTable = {
     title: {
-        name: "styleC API"
+        name: "style API"
     },
     table: {
-        headers: ['Component', 'Prop', 'Default'],
+        headers: ['Component', 'Default'],
         rows: [
             [
-                { content: "Input", rowspan: 8 },
-                { content: "underline" },
-                { content: "false" }
+                { content: "Input" },
+                { content: "width: 100%; max-width: 500px; color: inherit; background-color: transparent; border-radius: 4px; underline: false;" }
             ],
             [
-                { content: "border.size" },
-                { content: '"1px"' }
+                { content: "Select" },
+                { content: "width: 100%; max-width: 500px; min-width: auto; color: inherit; height: 50px; padding: 0.5rem 0.75rem; border: 1px solid var(--ss-input-border); border-radius: 4px; background-color: transparent; option-color: inherit; option-background: var(--ss-l-p);" }
             ],
             [
-                { content: "border.color" },
-                { content: '"var(--ss-input-border)"' }
+                { content: "TextArea" },
+                { content: "width: 100%; max-width: 500px; min-width: auto; color: inherit; border: 1px solid var(--ss-input-border); border-radius: 4px; background-color: transparent; resize: vertical;" }
             ],
             [
-                { content: "border.radius" },
-                { content: '"4px"' }
+                { content: "SearchBar" },
+                { content: "width: 300px; height: 40px; font-size: 0.9rem; border: 1px solid var(--ss-input-border); border-radius: 5px;" }
             ],
             [
-                { content: "width" },
-                { content: '"100%"' }
-            ],
-            [
-                { content: "maxWidth" },
-                { content: '"500px"' }
-            ],
-            [
-                { content: "color" },
-                { content: '"inherit"' }
-            ],
-            [
-                { content: "background" },
-                { content: '"transparent"' }
-            ],
-            
-            [
-                { content: "Select", rowspan: 9 },
-                { content: "width" },
-                { content: '"100%"' }
-            ],
-            [
-                { content: "maxWidth" },
-                { content: '"500px"' }
-            ],
-            [
-                { content: "height" },
-                { content: '"50px"' }
-            ],
-            [
-                { content: "padding" },
-                { content: '""' }
-            ],
-            [
-                { content: "color" },
-                { content: '"inherit"' }
-            ],
-            [
-                { content: "background" },
-                { content: '"transparent"' }
-            ],
-            [
-                { content: "options.color" },
-                { content: '"inherit"' }
-            ],
-            [
-                { content: "options.background" },
-                { content: '"var(--ss-l-p)"' }
-            ],
-                        [
-                { content: "styles" },
-                { content: 'Vanilla CSS' }
-            ],
-            [
-                { content: "TextArea", rowspan: 7 },
-                { content: "border.size" },
-                { content: '"1px"' }
-            ],
-            [
-                { content: "border.color" },
-                { content: '"var(--ss-input-border)"' }
-            ],
-            [
-                { content: "border.radius" },
-                { content: '"4px"' }
-            ],
-            [
-                { content: "width" },
-                { content: '"100%"' }
-            ],
-            [
-                { content: "maxWidth" },
-                { content: '"500px"' }
-            ],
-            [
-                { content: "color" },
-                { content: '"inherit"' }
-            ],
-            [
-                { content: "background" },
-                { content: '"transparent"' }
-            ],
-            [
-                { content: "SearchBar", rowspan: 4 },
-                { content: "width" },
-                { content: '"200px"' }
-            ],
-            [
-                { content: "height" },
-                { content: '"40px"' }
-            ],
-            [
-                { content: "fontSize" },
-                { content: '"0.9rem"' }
-            ],
-            [
-                { content: "border.radius" },
-                { content: '"5px"' }
-            ],
-            [
-                { content: "Checkbox", rowspan: 5 },
-                { content: "color" },
-                { content: '"inherit"' }
-            ],
-            [
-                { content: "background" },
-                { content: '"transparent"' }
-            ],
-            [
-                { content: "fontSize" },
-                { content: '"1rem"' }
-            ],
-            [
-                { content: "border.radius" },
-                { content: '"2px"' }
-            ],
-            [
-                { content: "border.color" },
-                { content: '"var(--ss-d-p)"' }
-            ],
+                { content: "Checkbox" },
+                { content: "font-size: 1rem; color: inherit; border-radius: 2px; border-color: var(--ss-d-p);" }
+            ]
         ]
     }
 };

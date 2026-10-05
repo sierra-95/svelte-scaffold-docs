@@ -147,24 +147,9 @@ export const ButtonHamburgerTable = {
         headers: ['Prop', 'Type', 'Default'],
         rows: [
             [
-                { content: "width" },
-                { content: "string" },
-                { content: "30px" },
-            ],
-            [
-                { content: "height" },
-                { content: "string" },
-                { content: "3px" },
-            ],
-            [
-                { content: "color" },
-                { content: "string" },
-                { content: "var(--ss-d-p)" },
-            ],
-            [
-                { content: "bradius" },
-                { content: "string" },
-                { content: "5px" },
+                { content: "style" },
+                { content: "object" },
+                { content: "{}" },
             ],
             [
                 { content: "spacing" },
@@ -172,9 +157,14 @@ export const ButtonHamburgerTable = {
                 { content: "5px" },
             ],
             [
-                { content: "...rest" },
+                { content: "Default Style" },
+                { content: "CSS properties" },
+                { content: "width: 30px; height: 3px; background-color: var(--ss-d-p); border-radius: 5px;" },
+            ],
+            [
+                { content: '...rest' },
                 { content: "HTML attributes & event handlers" },
-                { content: "e.g., onclick, onmouseover" },
+                { content: "e.g., onmouseover" }
             ]
         ]
     }

@@ -56,7 +56,7 @@ export const routes = {
             ist_api: 'ist-api',
             search_bar_input: 'search-bar-input',
             checkbox: 'checkbox',
-            styleC_api: 'styleC-api',
+            style_api: 'style-api',
             password_strength_meter: 'password-strength-meter',
             file_input: 'file-input',
           }

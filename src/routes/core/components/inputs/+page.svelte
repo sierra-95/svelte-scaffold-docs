@@ -54,9 +54,9 @@
 			<h3>id == name == label_for</h3>
 			<h3>type= default: [text] options: [password, date, time, number, email, tel, url  etc]</h3>
 			<div class="flex gap-4 items-center flex-wrap">
-				<Input type="email" label="Email Address" placeholder="Enter your email" styleC={{ maxWidth: '300px' }}/>
-				<Input label="Select Date" type="date" styleC={{ maxWidth: '300px' }}/>
-				<Input label="Select Time" type="time" styleC={{ maxWidth: '300px' }}/>
+				<Input type="email" label="Email Address" placeholder="Enter your email" style={{ "max-width": '300px' }}/>
+				<Input label="Select Date" type="date" style={{ "max-width": '300px' }}/>
+				<Input label="Select Time" type="time" style={{ "max-width": '300px' }}/>
 				<Input label="Icon Enabled Input" value={randomUUID} readonly
 					iconC={{ 
 						title: 'Copy ID',
@@ -70,7 +70,7 @@
 							});
 						} 
 					}}
-					styleC={{ maxWidth: '400px' }}
+					style={{ "max-width": '400px' }}
 				/>
 			</div>
 			<RenderCode
@@ -87,7 +87,7 @@
 					label="Email Address" 
 					placeholder="Enter your email"
 					bind:value={email}
-					styleC={{ maxWidth: '300px' }}
+					style={{ "max-width": '300px' }}
 				/>
 				
 			`}/>
@@ -125,7 +125,6 @@
 				title="Select Example"
 				bind:value={selectedValue} 
 				options={options}
-				styleC={{styles: 'cursor: pointer;'}} 
 			/>
 			<RenderCode
 				lang="svelte"
@@ -133,7 +132,7 @@
 				<\script>
 					import { Select } from '@sierra-95/svelte-scaffold';
 
-					let selectedValue = '';
+					let selectedValue = \$state('');
 					const options = [
 						{ value: '', label: 'Select an option', disabled: true },
 						{ value: 'value1', label: 'Option 1' },
@@ -146,7 +145,6 @@
 					title="Select Example"
 					bind:value={selectedValue} 
 					options={options} 
-					styleC={{styles: 'cursor: pointer;'}}
 				/>
 				
 			`}/>
@@ -226,14 +224,25 @@
 			<Table title={CheckboxTable.title} table={CheckboxTable.table}/>
         </section>
 
-		<section id={routes.core.components.children.inputs.ids.styleC_api} data-title="StyleC API" class="space-y-4">
-			<li>StyleC API</li>
+		<section id={routes.core.components.children.inputs.ids.style_api} data-title="Style API" class="space-y-4">
+			<li>Style API</li>
 			<Table title={inputsStyleTable.title} table={inputsStyleTable.table}/>
 		</section>
 
 		<section id={routes.core.components.children.inputs.ids.password_strength_meter} data-title="Password Strength" class="space-y-4">
 			<li>Password Strength</li>
-			<Input type="password" label="New Password" placeholder="Enter your new password" bind:value={new_password}/>
+			<Input 
+				type="password" 
+				label="New Password" 
+				placeholder="Enter your new password" 
+				bind:value={new_password}
+				iconC={{ 
+					title: 'Copy Password',
+					name: 'fa-regular fa-copy',
+					size: '18px', 
+					onclick: () => {navigator.clipboard.writeText(randomUUID);} 
+				}}
+			/>
 			<Input type="password" label="Confirm Password" placeholder="Confirm your new password" bind:value={confirm_password}/>
 			<div style="max-width: 500px;">
 				<PasswordStrength
@@ -252,7 +261,18 @@
 					let confirm_password = '';
 				<\/script>
 
-				<Input type="password" label="New Password" placeholder="Enter your new password" bind:value={new_password}/>
+				<Input 
+					type="password" 
+					label="New Password" 
+					placeholder="Enter your new password" 
+					bind:value={new_password}
+					iconC={{ 
+						title: 'Copy Password',
+						name: 'fa-regular fa-copy',
+						size: '18px', 
+						onclick: () => {navigator.clipboard.writeText(randomUUID);} 
+					}}
+				/>
 				<Input type="password" label="Confirm Password" placeholder="Confirm your new password" bind:value={confirm_password}/>
 
 				<PasswordStrength
