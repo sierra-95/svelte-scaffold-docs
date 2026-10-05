@@ -18,46 +18,68 @@
                 ],
             ]    
         }
+    };    
+    
+    const advancedTable = {
+        title: {
+            name: "Advanced Example",
+        },
+        table: {
+            headers: ['Name', 'Role', 'Status'],
+            striped: true,
+            rows: [
+                [
+                    { content: "John Doe", rowspan: 2 },
+                    { content: "Engineer" },
+                    { content: "Active", class: "bg-green-500" }
+                ],
+                [
+                    { content: "Designer" },
+                    { content: "Inactive", class: "bg-red-500" }
+                ],
+                [
+                    { content: "Summary", colspan: 3, class: "font-bold" }
+                ]
+            ]
+        }
     };
 
-    const titleTable = {
+    const titlePropsTable = {
         title: {
             name: "Title props",
             fontWeight: "normal"
         },
         table: {
-            headers: ['name', 'fontSize', 'fontWeight', 'color'],
+            headers: ['name', 'style'],
             rows: [
                 [
                     { content: "''" },
-                    { content: "1.25rem" },
-                    { content: "bold" },
-                    { content: "var(--text)" }
+                    { content: '{ color: "var(--ss-d-p)", "font-size": "1.2rem", "font-weight": "bold" }' }
                 ],
             ]    
         }
     };
-    const actualTable = {
+
+    const tablePropsTable = {
         title: {
             name: "Table props",
             fontWeight: "normal"
         },
         table: {
-            headers: ['headers', 'rows', 'striped', 'stripeColor','fontSize', 'borderSize', 'borderColor'],
+            headers: ['headers', 'rows', 'striped', 'stripeColor', 'style'],
             rows: [
                 [
                     { content: "array[]" },
                     { content: "array[]" },
                     { content: "false" },
-                    { content: "internal" },
-                    { content: "0.875rem" },
-                    { content: "1px" },
-                    { content: "var(--border)" }
+                    { content: "var(--ss-table-striped-row)" },
+                    { content: '{ "font-size": "0.875rem", border: "1px solid var(--gray-300)" }' }
                 ],
             ]    
         }
     };
-    const cellTable = {
+
+    const tablecellPropsTable = {
         title: {
             name: "TableCell props - <td>",
             fontWeight: "normal"
@@ -88,29 +110,6 @@
                     { content: "string" },
                     { content: "Custom CSS classes" },
                     { content: "''" }
-                ]
-            ]
-        }
-    };
-    const advancedTable = {
-        title: {
-            name: "Advanced Example",
-        },
-        table: {
-            headers: ['Name', 'Role', 'Status'],
-            striped: true,
-            rows: [
-                [
-                    { content: "John Doe", rowspan: 2 },
-                    { content: "Engineer" },
-                    { content: "Active", class: "bg-green-500" }
-                ],
-                [
-                    { content: "Designer" },
-                    { content: "Inactive", class: "bg-red-500" }
-                ],
-                [
-                    { content: "Summary", colspan: 3, class: "font-bold" }
                 ]
             ]
         }
@@ -202,9 +201,9 @@
         <section id={routes.core.components.children.table.ids.table_api} data-title="Table API" class="space-y-4">
             <li>Table API</li>
             <h3>Table accepts the following props:</h3>
-            <Table table={titleTable.table} title={titleTable.title}/>
-            <Table table={actualTable.table} title={actualTable.title}/>
-            <Table table={cellTable.table} title={cellTable.title}/>
+            <Table table={titlePropsTable.table} title={titlePropsTable.title}/>
+            <Table table={tablePropsTable.table} title={tablePropsTable.title}/>
+            <Table table={tablecellPropsTable.table} title={tablecellPropsTable.title}/>
         </section>
     </ol>
 </main>
