@@ -47,7 +47,6 @@
                     let openMenu = $state(true);
                 <\/script>
                 
-                <!-- Default top=130% width=auto open=$bindable(true) -->
                 {#snippet TriggerMenu()}
                     <button use:buttonRipple class="w-10" aria-label="Ellipsis" onclick={() => (openMenu = !openMenu)}>
                         <i class="fa-solid fa-ellipsis-v"></i>
@@ -64,11 +63,11 @@
         <section id={routes.core.components.children.menus.ids.user_menu} data-title="User Menu" class="space-y-4">
             <h3 class="font-bold underline">Example: User Menu</h3>
             {#snippet TriggerUserInfo()}
-                <button use:buttonRipple class="w-10 text-3xl" aria-label="Ellipsis" onclick={() => (openUserMenu = !openUserMenu)}>
+                <button use:buttonRipple class="text-3xl" aria-label="Ellipsis" onclick={() => (openUserMenu = !openUserMenu)}>
                     <i class="fa-solid fa-user text-(--ss-neutral)"></i>
                 </button>
             {/snippet}
-            <DropdownContainer width="300px" bind:open={openUserMenu} dropdownTrigger={TriggerUserInfo}>
+            <DropdownContainer style={{width:"300px"}} bind:open={openUserMenu} dropdownTrigger={TriggerUserInfo}>
                 <div class="flex gap-4 p-2">
                     <Avatar/>
                     <div>
@@ -76,9 +75,9 @@
                         <p class="text-sm text-(--ss-d-t)">john.doe@example.com</p>
                     </div>
                 </div>
-                <Hr margin="0rem"/>
-                <MenuItem  iconC={{name:"fa-user"}}>Profile</MenuItem>
-                <MenuItem  iconC={{name:"fa-right-from-bracket"}}>Logout</MenuItem>
+                <Hr style={{margin:"0rem"}}/>
+                <MenuItem  leading={{icon:"fa-user"}}>Profile</MenuItem>
+                <MenuItem  leading={{icon:"fa-right-from-bracket"}}>Logout</MenuItem>
             </DropdownContainer>
             {#if openUserMenu}
                 <div class="h-50"></div>
@@ -94,21 +93,21 @@
                 <\/script>
                 
                 {#snippet TriggerUserInfo()}
-                    <button use:buttonRipple class="w-10 text-3xl" aria-label="Ellipsis" onclick={() => (openUserMenu = !openUserMenu)}>
+                    <button use:buttonRipple class="text-3xl" aria-label="Ellipsis" onclick={() => (openUserMenu = !openUserMenu)}>
                         <i class="fa-solid fa-user text-(--ss-neutral)"></i>
                     </button>
                 {/snippet}
-                <DropdownContainer width="300px" bind:open={openUserMenu} dropdownTrigger={TriggerUserInfo}>
+                <DropdownContainer style={{width:"300px"}} bind:open={openUserMenu} dropdownTrigger={TriggerUserInfo}>
                     <div class="flex gap-4 p-2">
-                        <Avatar {src} upload onClick={handleAvatarClick} />
+                        <Avatar/>
                         <div>
                             <h3>John Doe</h3>
                             <p class="text-sm text-(--ss-d-t)">john.doe@example.com</p>
                         </div>
                     </div>
-                    <Hr margin="0rem"/>
-                    <MenuItem onclick={handleProfile} iconC={{name: "fa-user"}}>Profile</MenuItem>
-                    <MenuItem onclick={handleLogout} iconC={{name: "fa-right-from-bracket"}}>Logout</MenuItem>
+                    <Hr style={{margin:"0rem"}}/>
+                    <MenuItem  leading={{icon:"fa-user"}}>Profile</MenuItem>
+                    <MenuItem  leading={{icon:"fa-right-from-bracket"}}>Logout</MenuItem>
                 </DropdownContainer>
             `}/>
         </section>
@@ -140,7 +139,6 @@
                 ]}
                 snippets={{ Home, Insert }}
                 actions={actions}
-                boxShadow
             />
             <h3>Snippet name should be same as key</h3>
             <RenderCode
@@ -171,7 +169,6 @@
                     ]}
                     snippets={{ Home, Insert }}
                     actions={actions}
-                    boxShadow
                 />
             `}/>
             <Table title={TabsTable.title} table={TabsTable.table}/>
@@ -186,25 +183,27 @@
                 Each clicked menu item opens the attached route or content. To switch between pages,
                 place it in <code>+layout.svelte</code> and use an <code>onclick</code> action to navigate to the page.
             </h3>
-            {#snippet navItems()}
-                <MenuItem active={activeMenu === 1} onclick={() => activeMenu = 1} iconC={{name: "fa-file"}}>Files</MenuItem>
-                <MenuItem active={activeMenu === 2} onclick={() => activeMenu = 2} iconC={{name: "fa-folder"}}>Folders</MenuItem>
-                <MenuItem active={activeMenu === 3} onclick={() => activeMenu = 3} iconC={{name: "fa-share-alt"}}>Shared</MenuItem>
-            {/snippet}
-            <ContentSwitcher items={navItems}>
+            <div style="border: 1px dashed var(--ss-neutral); border-radius: 0.5rem;">
+                {#snippet navItems()}
+                    <MenuItem active={activeMenu === 1} onclick={() => activeMenu = 1} leading={{icon: "fa-file"}}>Files</MenuItem>
+                    <MenuItem active={activeMenu === 2} onclick={() => activeMenu = 2} leading={{icon: "fa-folder"}}>Folders</MenuItem>
+                    <MenuItem active={activeMenu === 3} onclick={() => activeMenu = 3} leading={{icon: "fa-share-alt"}}>Shared</MenuItem>
+                {/snippet}
+                <ContentSwitcher items={navItems}>
 
-                {#if activeMenu === 1}
-                    <div>I am Files</div>
-                {/if}
+                    {#if activeMenu === 1}
+                        <div>I am Files</div>
+                    {/if}
 
-                {#if activeMenu === 2}
-                    <div>I am Folders</div>
-                {/if}
+                    {#if activeMenu === 2}
+                        <div>I am Folders</div>
+                    {/if}
 
-                {#if activeMenu === 3}
-                    <div>I am Shared</div>
-                {/if}
-            </ContentSwitcher>
+                    {#if activeMenu === 3}
+                        <div>I am Shared</div>
+                    {/if}
+                </ContentSwitcher>
+            </div>
             <RenderCode
                 lang="svelte"
                 code={`
@@ -215,9 +214,9 @@
                 </script>
 
                 {#snippet navItems()}
-                    <MenuItem active={activeMenu === 1} onclick={() => activeMenu = 1} iconC={{name: "fa-file"}}>Files</MenuItem>
-                    <MenuItem active={activeMenu === 2} onclick={() => activeMenu = 2} iconC={{name: "fa-folder"}}>Folders</MenuItem>
-                    <MenuItem active={activeMenu === 3} onclick={() => activeMenu = 3} iconC={{name: "fa-share-alt"}}>Shared</MenuItem>
+                    <MenuItem active={activeMenu === 1} onclick={() => activeMenu = 1} leading={{icon: "fa-file"}}>Files</MenuItem>
+                    <MenuItem active={activeMenu === 2} onclick={() => activeMenu = 2} leading={{icon: "fa-folder"}}>Folders</MenuItem>
+                    <MenuItem active={activeMenu === 3} onclick={() => activeMenu = 3} leading={{icon: "fa-share-alt"}}>Shared</MenuItem>
                 {/snippet}
 
                 <ContentSwitcher items={navItems}>
@@ -246,7 +245,7 @@
                     bind:menuOpen={hamburgerMenuOpen}
                     logo = {{
                         src: favicon + 'favicon.ico',
-                        width: '30px'
+                        style:{width: '30px'}
                     }}
                 >
                     <div class="p-6">
@@ -270,7 +269,7 @@
                     bind:menuOpen={hamburgerMenuOpen}
                     logo = {{
                         src: "https://example.com/logo.png",
-                        width: '30px'
+                        style:{width: '30px'}
                     }}
                 >
                     <div class="p-6">
