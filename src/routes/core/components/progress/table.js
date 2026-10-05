@@ -56,9 +56,9 @@ export const CustomProgressTable = {
                 { content: "Runs once the timeout reaches 0." }
             ],
             [
-                { content: "styleC" },
-                { content: "{ height, radius, background }" },
-                { content: '{ height: "5px", radius: "8px", background: "var(--ss-neutral)" }' },
+                { content: "style" },
+                { content: "object" },
+                { content: '{ height: "5px", "border-radius": "8px", "background-color": "var(--ss-neutral)" }' },
                 { content: "Customizes the progress bar appearance." }
             ]
         ]

@@ -48,15 +48,15 @@
 		<section id={routes.core.components.children.progress.ids.custom_progress} data-title="Custom Progress" class="space-y-4">
 			<li>Custom Progress</li>
 			<CustomProgress value={30}/>
-			<CustomProgress value={60} styleC={{background: "var(--ss-warning)"}}/>
-			<CustomProgress value={90} styleC={{background: "var(--ss-error)"}}/>
+			<CustomProgress value={60} style={{"background-color": "var(--ss-warning)"}}/>
+			<CustomProgress value={90} style={{"background-color": "var(--ss-error)"}}/>
 			<RenderCode
 				lang="svelte"
 				code={`
 				<\script>
 					import { CustomProgress } from '@sierra-95/svelte-scaffold';
 				<\/script>
-				<CustomProgress value={60} styleC={{background: "var(--ss-warning)"}}/>
+				<CustomProgress value={60} style={{ "background-color": "var(--ss-warning)" }}/>
 			`}/>
 			<Table title={CustomProgressTable.title} table={CustomProgressTable.table}/>
 		</section>
