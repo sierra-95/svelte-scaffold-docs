@@ -6,22 +6,16 @@ export const AvatarTable = {
         headers: ['Prop', 'Type', 'Default', 'Description'],
         rows: [
             [
-                { content: "src" },
-                { content: "string" },
-                { content: '""' },
-                { content: "The profile image source. If not provided, the default user icon is shown." }
-            ],
-            [
-                { content: "iconC" },
-                { content: "{ size, name, color }" },
-                { content: '{ size: "24px", name: "fa-solid fa-user", color: "var(--gray-300)" }' },
-                { content: "Customizes the default avatar icon." }
-            ],
-            [
-                { content: "avatarC" },
-                { content: "{ border, size, boxShadow, backgroundColor }" },
-                { content: '{ border: { size: "1px", color: "var(--ss-d-t)" }, size: upload ? "150px" : "50px", boxShadow: "", backgroundColor: "var(--ss-l-s)" }' },
+                { content: "avatar" },
+                { content: "{ size, style }" },
+                { content: '{ size: upload ? "150px" : "50px", style: { border: "1px solid var(--ss-d-t)", "box-shadow": "", "background-color": "var(--ss-l-s)" } }' },
                 { content: "Customizes the avatar container appearance." }
+            ],
+            [
+                { content: "style_icon" },
+                { content: "object" },
+                { content: '{ "font-size": "24px", color: "var(--gray-300)" }' },
+                { content: "Customizes the default avatar icon." }
             ],
             [
                 { content: "upload" },
@@ -84,19 +78,9 @@ export const HrTable = {
         headers: ['Prop', 'Type', 'Default'],
         rows: [
             [
-                { content: "width" },
-                { content: "string" },
-                { content: '"100%"' }
-            ],
-            [
-                { content: "color" },
-                { content: "string" },
-                { content: '"var(--gray-400)"' }
-            ],
-            [
-                { content: "margin" },
-                { content: "string" },
-                { content: '"1rem 0"' }
+                { content: "style" },
+                { content: "object" },
+                { content: '{ width: "100%", color: "var(--gray-400)", margin: "1rem 0" }' }
             ]
         ]
     }
@@ -117,34 +101,10 @@ export const HrSplitTable = {
                 { content: "Content displayed between the two horizontal lines." }
             ],
             [
-                { content: "height" },
-                { content: "string" },
-                { content: '"1px"' },
-                { content: "Sets the height of the horizontal lines." }
-            ],
-            [
-                { content: "color" },
-                { content: "string" },
-                { content: '"var(--ss-d-p)"' },
-                { content: "Sets the text color of the content between the lines." }
-            ],
-            [
-                { content: "fontSize" },
-                { content: "string" },
-                { content: '"1rem"' },
-                { content: "Sets the font size of the content between the lines." }
-            ],
-            [
-                { content: "hrColor" },
-                { content: "string" },
-                { content: '"var(--gray-400)"' },
-                { content: "Sets the color of the horizontal lines." }
-            ],
-            [
-                { content: "margin" },
-                { content: "string" },
-                { content: '"1rem 0"' },
-                { content: "Sets the outer margin of the component." }
+                { content: "style" },
+                { content: "object" },
+                { content: '{ color: "var(--ss-d-p)", "font-size": "1rem", margin: "1rem 0", height: "1px", "background-color": "var(--gray-400)" }' },
+                { content: "Customizes the appearance of the component and horizontal lines." }
             ]
         ]
     }
@@ -159,24 +119,9 @@ export const VrTable = {
         headers: ['Prop', 'Type', 'Default'],
         rows: [
             [
-                { content: "height" },
-                { content: "string" },
-                { content: '"20px"' }
-            ],
-            [
-                { content: "width" },
-                { content: "string" },
-                { content: '"1px"' }
-            ],
-            [
-                { content: "color" },
-                { content: "string" },
-                { content: '"var(--ss-border)"' }
-            ],
-            [
-                { content: "margin" },
-                { content: "string" },
-                { content: '"0px"' }
+                { content: "style" },
+                { content: "object" },
+                { content: '{ height: "20px", width: "1px", "background-color": "var(--ss-border)", margin: "0px" }' }
             ]
         ]
     }

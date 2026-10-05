@@ -40,9 +40,9 @@
             </h3>
             <div class="flex gap-4 items-center">
                 <Avatar/>
-                <Avatar src={images[0]}/>
+                <Avatar avatar={{src: images[0]}}/>
                 <Avatar 
-                    src={images[0]}
+                    avatar={{src: images[0]}}
                     upload={true}
                     onClick={handleAvatarClick}
                 />
@@ -61,7 +61,7 @@
                         import { Avatar } from '@sierra-95/svelte-scaffold';
                     <\/script>
                     <Avatar />
-                    <Avatar src="https://example.com/avatar.jpg" />
+                    <Avatar avatar={{src: "https://example.com/avatar.jpg"}} />
             `}/>
             <h3>In upload mode, it can be used to allow users to upload their own avatars. It is upto the developer to implement the upload functionality.</h3>
             <RenderCode
@@ -71,7 +71,7 @@
                     import { Avatar } from '@sierra-95/svelte-scaffold';
                 <\/script>
                 <Avatar 
-                    src="https://example.com/avatar.jpg"
+                    avatar={{src: "https://example.com/avatar.jpg"}}
                     upload={true}
                     onClick={handleAvatarClick}
                 />
@@ -133,7 +133,7 @@
         <section id={routes.core.utilities.ids.dividers} data-title="Dividers" class="space-y-4">
             <li>Dividers</li>
             <h3 class="font-bold">1. Horizontal Rule</h3>
-            <div><Hr color="var(--ss-warning)" width="90%" /></div>
+            <div><Hr style={{color: "var(--ss-warning)", width: "90%" }} /></div>
             <RenderCode
                 lang="svelte"
                 code={`
@@ -141,11 +141,11 @@
                     import { Hr } from '@sierra-95/svelte-scaffold';
                 <\/script>
                 
-                <Hr color="var(--ss-warning)" width="90%" />
+                <Hr style={{color: "var(--ss-warning)", width: "90%" }} />
             `}/>
             <Table title={HrTable.title} table={HrTable.table}/>
             <h3 class="font-bold">2. Horizontal Split</h3>
-            <HrSplit hrColor="var(--ss-neutral)" color="var(--ss-success)" margin="1rem">Split HR</HrSplit>
+            <HrSplit style={{'background-color': "var(--ss-neutral)", color: "var(--ss-success)", margin: "1rem"}}>Split HR</HrSplit>
             <RenderCode
                 lang="svelte"
                 code={`
@@ -153,7 +153,7 @@
                     import { HrSplit } from '@sierra-95/svelte-scaffold';
                 <\/script>
                 
-                <HrSplit hrColor="var(--ss-neutral)" color="var(--ss-success)" margin="1rem">Split HR</HrSplit>
+                <HrSplit style={{'background-color': "var(--ss-neutral)", color: "var(--ss-success)", margin: "1rem"}}>Split HR</HrSplit>
             `}/>
             <Table title={HrSplitTable.title} table={HrSplitTable.table}/>
             <h3 class="font-bold">3. Vertical Rule</h3>
