@@ -41,7 +41,7 @@
   {#each getChildren(parent) as child, index}
     <MenuItem
       onclick={() => goto(child.path ?? '')}
-      iconC={{ name: child.icon }}
+      leading={{ icon: child.icon ?? '' }}
     >{child.label}
     </MenuItem>
   {/each}
