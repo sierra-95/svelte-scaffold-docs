@@ -27,9 +27,7 @@ export const fileInputDocumentListTable = {
             ]
         ]
     }
-};
-
-export const inputsTable = {
+};export const inputsTable = {
     title: {
         name: "Components API"
     },
@@ -62,7 +60,7 @@ export const inputsTable = {
                 { content: "type_AutoFill" },
                 { content: "true" },
                 { content: "{}" },
-                { content: "{}" },
+                { content: 'width: 100%; max-width: 500px; color: inherit; background-color: transparent; border-radius: 4px; underline: false;' },
                 { content: "...rest" }
             ],
             [
@@ -77,7 +75,7 @@ export const inputsTable = {
                 { content: "undefined" },
                 { content: "true" },
                 { content: "undefined" },
-                { content: "{}" },
+                { content: 'width: 100%; max-width: 500px; min-width: auto; color: inherit; height: 50px; padding: 0.5rem 0.75rem; border: 1px solid var(--ss-input-border); border-radius: 4px; background-color: transparent; option-color: inherit; option-background: var(--ss-l-p);' },
                 { content: "...rest" }
             ],
             [
@@ -92,43 +90,12 @@ export const inputsTable = {
                 { content: "undefined" },
                 { content: "true" },
                 { content: "undefined" },
-                { content: "{}" },
+                { content: 'width: 100%; max-width: 500px; min-width: auto; color: inherit; border: 1px solid var(--ss-input-border); border-radius: 4px; background-color: transparent; resize: vertical;' },
                 { content: "...rest" }
-            ],
-        ]
-    }
-};
-export const inputsStyleTable = {
-    title: {
-        name: "style API"
-    },
-    table: {
-        headers: ['Component', 'Default'],
-        rows: [
-            [
-                { content: "Input" },
-                { content: "width: 100%; max-width: 500px; color: inherit; background-color: transparent; border-radius: 4px; underline: false;" }
-            ],
-            [
-                { content: "Select" },
-                { content: "width: 100%; max-width: 500px; min-width: auto; color: inherit; height: 50px; padding: 0.5rem 0.75rem; border: 1px solid var(--ss-input-border); border-radius: 4px; background-color: transparent; option-color: inherit; option-background: var(--ss-l-p);" }
-            ],
-            [
-                { content: "TextArea" },
-                { content: "width: 100%; max-width: 500px; min-width: auto; color: inherit; border: 1px solid var(--ss-input-border); border-radius: 4px; background-color: transparent; resize: vertical;" }
-            ],
-            [
-                { content: "SearchBar" },
-                { content: "width: 300px; height: 40px; font-size: 0.9rem; border: 1px solid var(--ss-input-border); border-radius: 5px;" }
-            ],
-            [
-                { content: "Checkbox" },
-                { content: "font-size: 1rem; color: inherit; border-radius: 2px; border-color: var(--ss-d-p);" }
             ]
         ]
     }
 };
-
 
 export const SearchBarTable = {
     title: {
@@ -172,6 +139,12 @@ export const SearchBarTable = {
                 { content: "bindable HTMLInputElement | null" },
                 { content: "null" },
                 { content: "Provides a reference to the underlying input element." }
+            ],
+            [
+                { content: "style" },
+                { content: "object" },
+                { content: 'width: 300px; height: 40px; font-size: 0.9rem; border: 1px solid var(--ss-input-border); border-radius: 5px;' },
+                { content: "Customizes the appearance of the SearchBar." }
             ]
         ]
     }
@@ -193,6 +166,11 @@ export const CheckboxTable = {
                 { content: "children" },
                 { content: "Snippet" },
                 { content: "required" }
+            ],
+            [
+                { content: "style" },
+                { content: "object" },
+                { content: 'font-size: 1rem; color: inherit; border-radius: 2px; border-color: var(--ss-d-p);' }
             ],
             [
                 { content: "...rest" },

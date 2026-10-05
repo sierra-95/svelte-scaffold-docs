@@ -8,7 +8,7 @@
 	import {RenderCode} from '$lib';
 	import { routes } from '$lib/assets/company';
 	import { inputsTable, fileInputDocumentListTable, 
-		SearchBarTable, fileInputUploadTypeTable, inputsStyleTable, CheckboxTable } from './table';
+		SearchBarTable, fileInputUploadTypeTable, CheckboxTable } from './table';
 
 	let new_password = 'xyz1234';
 	let confirm_password = 'vvv1234ß';
@@ -179,11 +179,6 @@
 			`}/>
 		</section>
 
-		<section id={routes.core.components.children.inputs.ids.ist_api} data-title="Input, Select, TextArea API" class="space-y-4">
-			<li>Input, Select, TextArea API</li>
-			<Table title={inputsTable.title} table={inputsTable.table}/>
-		</section>
-
 		<section id={routes.core.components.children.inputs.ids.search_bar_input} data-title="Search Bar" class="space-y-4">
 			<li>Search Bar</li>
 			<SearchBar bind:value={searchQuery} onSearch={() => alert(`Search triggered ${searchQuery}!`)}/>
@@ -223,11 +218,6 @@
             `}/>
 			<Table title={CheckboxTable.title} table={CheckboxTable.table}/>
         </section>
-
-		<section id={routes.core.components.children.inputs.ids.style_api} data-title="Style API" class="space-y-4">
-			<li>Style API</li>
-			<Table title={inputsStyleTable.title} table={inputsStyleTable.table}/>
-		</section>
 
 		<section id={routes.core.components.children.inputs.ids.password_strength_meter} data-title="Password Strength" class="space-y-4">
 			<li>Password Strength</li>
@@ -319,6 +309,9 @@
 			<Table table={fileInputDocumentListTable.table}/>
 		</section>
 
-
+		<section id={routes.core.components.children.inputs.ids.ist_api} data-title="Input, Select, TextArea API" class="space-y-4">
+			<li>Input, Select, TextArea API</li>
+			<Table title={inputsTable.title} table={inputsTable.table}/>
+		</section>
 	</ol>
 </main>

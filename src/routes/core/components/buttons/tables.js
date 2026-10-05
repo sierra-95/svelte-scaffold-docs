@@ -149,17 +149,12 @@ export const ButtonHamburgerTable = {
             [
                 { content: "style" },
                 { content: "object" },
-                { content: "{}" },
+                { content: "width: 30px; height: 3px; background-color: var(--ss-d-p); border-radius: 5px;" },
             ],
             [
                 { content: "spacing" },
                 { content: "string" },
                 { content: "5px" },
-            ],
-            [
-                { content: "Default Style" },
-                { content: "CSS properties" },
-                { content: "width: 30px; height: 3px; background-color: var(--ss-d-p); border-radius: 5px;" },
             ],
             [
                 { content: '...rest' },

@@ -53,12 +53,11 @@ export const routes = {
             input: 'input',
             select_input: 'select-input',
             textarea_input: 'textarea-input',
-            ist_api: 'ist-api',
             search_bar_input: 'search-bar-input',
             checkbox: 'checkbox',
-            style_api: 'style-api',
             password_strength_meter: 'password-strength-meter',
             file_input: 'file-input',
+            ist_api: 'ist-api',
           }
         } as basicPage,
 

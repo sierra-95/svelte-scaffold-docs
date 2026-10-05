@@ -119,7 +119,7 @@ export const ContentSwitcherTable = {
 export const HamburgerMenuTable = {
     title: {
         name: "Component API"
-    },git a
+    },
     table: {
         headers: ['Prop', 'Type', 'Default'],
         rows: [
