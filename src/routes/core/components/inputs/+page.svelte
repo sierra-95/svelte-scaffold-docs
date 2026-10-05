@@ -8,7 +8,7 @@
 	import {RenderCode} from '$lib';
 	import { routes } from '$lib/assets/company';
 	import { inputsTable, fileInputDocumentListTable, 
-		SearchBarTable, fileInputUploadTypeTable, CheckboxTable } from './table';
+		SearchBarTable, fileInputUploadTypeTable, CheckboxTable, inputsStyleTable } from './table';
 
 	let new_password = 'xyz1234';
 	let confirm_password = 'vvv1234ß';
@@ -312,6 +312,7 @@
 		<section id={routes.core.components.children.inputs.ids.ist_api} data-title="Input, Select, TextArea API" class="space-y-4">
 			<li>Input, Select, TextArea API</li>
 			<Table title={inputsTable.title} table={inputsTable.table}/>
+			<Table title={inputsStyleTable.title} table={inputsStyleTable.table}/>
 		</section>
 	</ol>
 </main>

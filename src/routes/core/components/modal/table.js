@@ -1,6 +1,7 @@
-export const title ={
+export const title = {
     name: 'Component API'
-}
+};
+
 export const table = {
     headers: ['Prop', 'Type', 'Default', 'Description'],
     rows: [
@@ -8,60 +9,61 @@ export const table = {
             { content: "open" },
             { content: "boolean" },
             { content: "false" },
-            { content: "Decides if the modal is open" },
+            { content: "Decides if the modal is open." },
         ],
         [
-            { content: "title: {name, font, fontSize, fontWeight}" },
-            { content: "object" },
-            { content: "'',inherit, 1.3rem, inherit" },
-            { content: "Title styles" },
+            { content: "title" },
+            { content: "{ name, style }" },
+            { content: '{ name: "", style: { "font-size": "1.3rem" } }' },
+            { content: "Modal title and its styles." },
         ],
         [
-            { content: "logo: {src, size, spacing}" },
-            { content: "object" },
-            { content: "\"\", 30px, 1rem" },
-            { content: "Logo styles" },
+            { content: "logo" },
+            { content: "{ src, size, spacing }" },
+            { content: '{ src: "", size: "30px", spacing: "1rem" }' },
+            { content: "Logo configuration." },
         ],
         [
             { content: "content" },
             { content: "string" },
-            { content: "\"\"" },
-            { content: "(Optional)" },
+            { content: '""' },
+            { content: "(Optional) Modal content." },
         ],
         [
             { content: "confirmText" },
             { content: "string" },
             { content: "'Confirm'" },
-            { content: "(Optional)" },
+            { content: "Text displayed on the confirm button." },
         ],
         [
             { content: "cancelText" },
             { content: "string" },
             { content: "'Cancel'" },
-            { content: "(Optional)" },
+            { content: "Text displayed on the cancel button." },
         ],
         [
             { content: "onConfirm" },
-            { content: "function" },
-            { content: "void" },
+            { content: "function | null" },
+            { content: "null" },
             { content: "Callback function when the confirm button is clicked." },
         ],
         [
             { content: "onCancel" },
-            { content: "function" },
-            { content: "void" },
-            { content: "Callback function when the cancel button is clicked. (optional)." },
+            { content: "function | null" },
+            { content: "null" },
+            { content: "Callback function when the cancel button is clicked." },
+        ],
+        [
+            { content: "onClose" },
+            { content: "function | null" },
+            { content: "null" },
+            { content: "Callback function when the modal is closed." },
         ],
         [
             { content: "render" },
-            { content: "() => Snippet" },
+            { content: "() => Snippet | null" },
             { content: "null" },
-            { content: 
-                `Function that returns dynamic modal content. Used to render custom UI
-                such as inputs, forms, or any arbitrary markup inside the modal. (Optional)`
-                },
+            { content: "Optional function that returns dynamic modal content such as inputs, forms, or arbitrary markup." },
         ],
-
     ],
-    borderSize:"1px"
-}
+};

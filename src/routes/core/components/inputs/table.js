@@ -27,7 +27,9 @@ export const fileInputDocumentListTable = {
             ]
         ]
     }
-};export const inputsTable = {
+};
+
+export const inputsTable = {
     title: {
         name: "Components API"
     },
@@ -44,7 +46,6 @@ export const fileInputDocumentListTable = {
             'autocomplete',
             'showInput',
             'iconC',
-            'style',
             'rest'
         ],
         rows: [
@@ -60,7 +61,6 @@ export const fileInputDocumentListTable = {
                 { content: "type_AutoFill" },
                 { content: "true" },
                 { content: "{}" },
-                { content: 'width: 100%; max-width: 500px; color: inherit; background-color: transparent; border-radius: 4px; underline: false;' },
                 { content: "...rest" }
             ],
             [
@@ -75,7 +75,6 @@ export const fileInputDocumentListTable = {
                 { content: "undefined" },
                 { content: "true" },
                 { content: "undefined" },
-                { content: 'width: 100%; max-width: 500px; min-width: auto; color: inherit; height: 50px; padding: 0.5rem 0.75rem; border: 1px solid var(--ss-input-border); border-radius: 4px; background-color: transparent; option-color: inherit; option-background: var(--ss-l-p);' },
                 { content: "...rest" }
             ],
             [
@@ -90,8 +89,33 @@ export const fileInputDocumentListTable = {
                 { content: "undefined" },
                 { content: "true" },
                 { content: "undefined" },
-                { content: 'width: 100%; max-width: 500px; min-width: auto; color: inherit; border: 1px solid var(--ss-input-border); border-radius: 4px; background-color: transparent; resize: vertical;' },
                 { content: "...rest" }
+            ]
+        ]
+    }
+};
+
+export const inputsStyleTable = {
+    title: {
+        name: "Style API"
+    },
+    table: {
+        headers: [
+            'Component',
+            'style',
+        ],
+        rows: [
+            [
+                { content: "Input" },
+                { content: 'width: 100%; max-width: 500px; color: inherit; background-color: transparent; border-radius: 4px; underline: false;' },
+            ],
+            [
+                { content: "Select" },
+                { content: 'width: 100%; max-width: 500px; min-width: auto; color: inherit; height: 50px; padding: 0.5rem 0.75rem; border: 1px solid var(--ss-input-border); border-radius: 4px; background-color: transparent; option-color: inherit; option-background: var(--ss-l-p);' },
+            ],
+            [
+                { content: "TextArea" },
+                { content: 'width: 100%; max-width: 500px; min-width: auto; color: inherit; border: 1px solid var(--ss-input-border); border-radius: 4px; background-color: transparent; resize: vertical;' },
             ]
         ]
     }
