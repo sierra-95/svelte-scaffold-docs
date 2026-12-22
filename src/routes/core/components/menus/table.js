@@ -21,6 +21,11 @@ export const DropdownTable = {
                 { content: "null" }
             ],
             [
+                { content: "slidingHover" },
+                { content: "boolean" },
+                { content: "true" },
+            ],
+            [
                 { content: "children" },
                 { content: "Snippet" },
                 { content: "null" }
@@ -47,6 +52,11 @@ export const TabsTable = {
                 { content: "required" }
             ],
             [
+                { content: "children" },
+                { content: "Snippet" },
+                { content: "null" }
+            ],
+            [
                 { content: "actions" },
                 { content: "Snippet" },
                 { content: "required" }
@@ -65,6 +75,11 @@ export const TabsTable = {
                 { content: "style_surface" },
                 { content: "object" },
                 { content: '{ "box-shadow": "var(--ss-box-shadow)" }' }
+            ],
+            [
+                { content: "style_tabrow " },
+                { content: "object" },
+                { content: 'undefined' }
             ],
             [
                 { content: "style_content" },
@@ -108,6 +123,11 @@ export const ContentSwitcherTable = {
             ],
             [
                 { content: "responsive" },
+                { content: "boolean" },
+                { content: "true" }
+            ],
+            [
+                { content: "slidingHover" },
                 { content: "boolean" },
                 { content: "true" }
             ]

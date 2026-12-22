@@ -9,13 +9,19 @@
         modalStore.update(m => ({
             ...m,
             open: true,
-            title: {
-                ...m.title,
-                name: 'Confirm Action',
+            header: {
+                ...m.header,
+                title: 'Confirm Action',
             },
             content: 'Modal has been triggered. This is a static modal with no custom content.',
-            confirmText: 'Accept',
-            cancelText: 'Decline',
+            confirm: {
+                ...m.confirm,
+                text: 'Accept',
+            },
+            cancel: {
+                ...m.cancel,
+                text: 'Decline',
+            },
         }));
     }
 
@@ -25,25 +31,30 @@
         modalStore.update(m => ({
             ...m,
             open: true,
-            title: {
-                ...m.title,
-                name: 'Editor',
+            header: {
+                ...m.header,
+                title: 'Editor',
+                img_url: `${favicon}favicon.ico`,
             },
-            logo: {
-                ...m.logo,
-                src: `${favicon}favicon.ico`,
+            confirm: {
+                ...m.confirm,
+                onConfirm: () => {
+                    Submit();
+                },
             },
-            onConfirm: () => {
-                Submit();
+            cancel: {
+                ...m.cancel,
+                onCancel: () => {
+                    value = '';
+                },
             },
-            onCancel: () => { value = ''},
-            render: formContent
+            render: formContent,
         }));
     }
 </script>
 
 {#snippet formContent()}
-    <Input label="Enter Youtube URL" id="youtube-url" bind:value={value}/>
+    <Input underlined label="Enter Youtube URL" id="youtube-url" bind:value={value}/>
 {/snippet}
 
 
@@ -79,18 +90,23 @@
                     import { modalStore, Button } from '@sierra-95/svelte-scaffold';
 
                     function triggerPlainModal() {
-                        modalStore.set({
+                        modalStore.update(m => ({
+                            ...m,
                             open: true,
-                            title: {
-                                ...m.title,
-                                name: 'Confirm Action',
+                            header: {
+                                ...m.header,
+                                title: 'Confirm Action',
                             },
-                            content: 'Modal has been triggered',
-                            confirmText: 'Accept',
-                            cancelText: 'Decline',
-                            onConfirm: () => alert('Modal confirmed!'),
-                            onCancel: () => alert('Modal cancelled!'),
-                        });
+                            content: 'Modal has been triggered. This is a static modal with no custom content.',
+                            confirm: {
+                                ...m.confirm,
+                                text: 'Accept',
+                            },
+                            cancel: {
+                                ...m.cancel,
+                                text: 'Decline',
+                            },
+                        }));
                     }
                 <\/script>
 
@@ -116,24 +132,29 @@
                         modalStore.update(m => ({
                             ...m,
                             open: true,
-                            title: {
-                                ...m.title,
-                                name: 'Editor',
+                            header: {
+                                ...m.header,
+                                title: 'Editor',
+                                img_url: 'https://example.com/logo.png',
                             },
-                            logo: {
-                                ...m.logo,
-                                src: 'https://example.com/logo.png',
+                            confirm: {
+                                ...m.confirm,
+                                onConfirm: () => {
+                                    Submit();
+                                },
                             },
-                            onConfirm: () => {
-                                Submit();
+                            cancel: {
+                                ...m.cancel,
+                                onCancel: () => {
+                                    value = '';
+                                },
                             },
-                            onCancel: () => { value = ''},
-                            render: formContent
+                            render: formContent,
                         }));
                     }
                 <\/script>
                 {#snippet formContent()}
-                    <Input label="Enter Youtube URL" id="youtube-url" bind:value={value}/>
+                    <Input underlined label="Enter Youtube URL" id="youtube-url" bind:value={value}/>
                 {/snippet}
                 <Button onclick={triggerPlainModal}>Click here</Button>
 

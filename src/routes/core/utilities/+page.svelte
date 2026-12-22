@@ -42,9 +42,12 @@
                 <Avatar/>
                 <Avatar avatar={{src: images[0]}}/>
                 <Avatar 
-                    avatar={{src: images[0]}}
-                    upload={true}
-                    onClick={handleAvatarClick}
+                    avatar={{ src: images[0] }}
+                    upload={{
+                        active: true,
+                        text: 'Edit',
+                        onClick: handleAvatarClick
+                    }}
                 />
             </div>
             <p>
@@ -72,8 +75,11 @@
                 <\/script>
                 <Avatar 
                     avatar={{src: "https://example.com/avatar.jpg"}}
-                    upload={true}
-                    onClick={handleAvatarClick}
+                    upload={{
+                        active: true,
+                        text: 'Edit',
+                        onClick: handleAvatarClick
+                    }}
                 />
             `}/>
             <Table title={AvatarTable.title} table={AvatarTable.table}/>

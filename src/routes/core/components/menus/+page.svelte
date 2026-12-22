@@ -1,6 +1,8 @@
 <script>
+    import {page} from '$app/state';
+    import {goto} from '$app/navigation';
     import {MenuItem, DropdownContainer, buttonRipple, Hr,  Tabs, Table, 
-    HamburgerMenu, ContentSwitcher, Avatar, Button} from '@sierra-95/svelte-scaffold';
+    HamburgerMenu, ContentSwitcher, Avatar} from '@sierra-95/svelte-scaffold';
 	import {RenderCode} from '$lib';
     import { favicon, routes } from '$lib/assets/company';
     import { DropdownTable, TabsTable, ContentSwitcherTable, HamburgerMenuTable } from './table';
@@ -10,6 +12,13 @@
     let openUserMenu = $state(true);
     let hamburgerMenuOpen = $state(false);
     let activeMenu = $state(1);
+
+    const active = $derived.by(() => {
+        const pathname = page.url.pathname;
+        if (pathname === routes.core.components.children.menus.path) return 'menus';
+        if (pathname === routes.core.components.children.modal.path) return 'modal';
+        return 'table';
+    });
 </script>
 
 
@@ -169,6 +178,47 @@
                     ]}
                     snippets={{ Home, Insert }}
                     actions={actions}
+                />
+            `}/>
+            <p>You can also use Tabs for <code>+layout.svelte</code></p>
+            <Tabs
+                tabs={[
+                    { key: 'menus', title: 'Menus', icon: 'fa-bars', onclick: () => goto(routes.core.components.children.menus.path) },
+                    { key: 'modal', title: 'Modal', icon: 'fa-window-maximize', onclick: () => goto(routes.core.components.children.modal.path) },
+                ]}
+                {active}
+                children={Home}
+                style_surface={{"box-shadow": 'none'}}
+                style_tabrow={{"box-shadow": 'var(--ss-box-shadow)', "border-radius": "0.5rem"}}
+                style_content={{"padding": "10px 0px 0px 0px", "background-color": "transparent"}}
+            />
+            <RenderCode
+                lang="svelte"
+                code={`
+                <\script>
+                    import {page} from '$app/state';
+                    import {goto} from '$app/navigation';
+                    import {Tabs} from '@sierra-95/svelte-scaffold';
+
+                    const {children} = $props();
+                    const active = \$derived.by(() => {
+                        const pathname = page.url.pathname;
+                        if (pathname === routes.core.components.children.menus.path) return 'menus';
+                        if (pathname === routes.core.components.children.modal.path) return 'modal';
+                        return 'table';
+                    });
+                <\/script>
+
+                <Tabs
+                    tabs={[
+                        { key: 'menus', title: 'Menus', icon: 'fa-bars', onclick: () => goto(routes.core.components.children.menus.path) },
+                        { key: 'modal', title: 'Modal', icon: 'fa-window-maximize', onclick: () => goto(routes.core.components.children.modal.path) },
+                    ]}
+                    {active}
+                    children={children}
+                    style_surface={{"box-shadow": 'none'}}
+                    style_tabrow={{"box-shadow": 'var(--ss-box-shadow)', "border-radius": "0.5rem"}}
+                    style_content={{"padding": "10px 0px 0px 0px", "background-color": "transparent"}}
                 />
             `}/>
             <Table title={TabsTable.title} table={TabsTable.table}/>

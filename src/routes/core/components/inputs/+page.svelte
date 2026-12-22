@@ -3,7 +3,7 @@
 	import {
 		Input, FileInput, SearchBar, Select,
 		TextArea, PasswordStrength, Table, 
-		fileInputConfig, resetFileInput, addToast, Checkbox
+		fileInput, resetFileInput, addToast, Checkbox
 	} from '@sierra-95/svelte-scaffold';
 	import {RenderCode} from '$lib';
 	import { routes } from '$lib/assets/company';
@@ -22,14 +22,14 @@
 
     function handleUpload(){
         processing = true;
-        const files = $fileInputConfig.selectedFiles;
+        const files = $fileInput.selectedFiles;
         //process the files here
         processing = false;
         resetFileInput();
     }
 
     onMount(() => {
-        fileInputConfig.update(store => {
+        fileInput.update(store => {
             store.sizeConstraint = 5 * 1024 * 1024;
             store.uploadType = ['Pictures'];
             return store;

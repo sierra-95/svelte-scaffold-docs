@@ -159,6 +159,12 @@ export const SearchBarTable = {
                 { content: "Function called when the search button is clicked. The current <strong>value</strong> is passed to the function." }
             ],
             [
+                { content: "onClear" },
+                { content: "function" },
+                { content: "() => {}" },
+                { content: "Function called when the clear button is clicked." }
+            ],
+            [
                 { content: "inputEl" },
                 { content: "bindable HTMLInputElement | null" },
                 { content: "null" },
