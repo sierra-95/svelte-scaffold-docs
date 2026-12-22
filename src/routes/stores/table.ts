@@ -396,6 +396,21 @@ export const LayoutStoreTable = {
                 { content: "undefined" },
                 { content: "Maps access level names to their numerical hierarchy values." }
             ],
+
+            sectionHeader("palette:{}"),
+
+            [
+                { content: "primary" },
+                { content: "string" },
+                { content: "var(--ss-neutral)" },
+                { content: "The primary color for the layout." }
+            ],
+            [
+                { content: "accent" },
+                { content: "string" },
+                { content: "var(--ss-neutral)" },
+                { content: "The accent color for the layout." }
+            ],
             sectionHeader("header:{}"),
 
             [
@@ -415,6 +430,12 @@ export const LayoutStoreTable = {
                 { content: "string" },
                 { content: "''" },
                 { content: "Defines the navigation URL associated with the header." }
+            ],
+            [
+                { content: "contentLeft" },
+                { content: "any" },
+                { content: "null" },
+                { content: "Custom content displayed on the left side of the header." }
             ],
             [
                 { content: "contentMiddle" },

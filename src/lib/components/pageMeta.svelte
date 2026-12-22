@@ -1,7 +1,7 @@
 <script lang="ts">
     import { browser } from '$app/environment';
     import { page } from '$app/state';
-    import {Hr} from '@sierra-95/svelte-scaffold';
+    import {Hr, layoutStore} from '@sierra-95/svelte-scaffold';
 
     let lastUpdated = $state('');
     
@@ -78,7 +78,7 @@
     <div class="flex justify-between text-sm">
         <a href={githubUrl} target="_blank" rel="noreferrer" ><i class="fa-solid fa-pen mr-2"></i>Edit Page</a>
         <h3>Last Updated:
-            <span class="text-(--ss-neutral)">{lastUpdated? new Date(lastUpdated).toLocaleDateString(): '-'}</span>
+            <span style="color: {$layoutStore.palette.accent}"> {lastUpdated? new Date(lastUpdated).toLocaleDateString(): '-'}</span>
         </h3>
     </div>
     <Hr/>

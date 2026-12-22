@@ -134,10 +134,22 @@
 	<a href={resources.package.npm} target="_blank" rel="noopener noreferrer" hidden={$isMobile} style="font-size: 0.9rem; font-weight: bold; border: 1px solid var(--ss-border); padding: 2px 10px; border-radius: 0.25rem;color: {$layoutStore.palette.accent}">V{packageVersion}</a>
 {/snippet}
 
+{#snippet Icon(icon:string, text?:string)}
+	<div class="flex gap-2 items-center cursor-pointer transition-opacity duration-200 ease-in-out hover:opacity-70" style="border: 1px solid var(--ss-border); border-radius: 0.25rem; padding: 2px 5px;">
+		<i class={icon}></i>
+		<p>{text}</p>
+	</div>
+{/snippet}
 <!-- TOC -->
 {#snippet TOCContent()}
-	<div style="margin-top: 1rem">
-		<em class="text-sm">Guest: {$filePicker.user_id}</em>
+	<Hr/>
+	<div class="text-sm space-y-4">
+		<p><em>{$filePicker.user_id}</em></p>
+		<p class="text-(--ss-d-t)">WAS THIS HELPFUL?</p>
+		<div class="flex gap-4">
+			{@render Icon('fa-regular fa-thumbs-up', 'Yes')}
+			{@render Icon('fa-regular fa-thumbs-down', 'No')}
+		</div>		
 	</div>
 {/snippet}
 
