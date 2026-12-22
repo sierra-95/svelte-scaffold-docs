@@ -44,10 +44,10 @@ h2.sierra-docs-h2{
     }
 }
 
+/*Titles as lists*/
 ol.sierra-docs-ol {
     list-style: circle inside;
 }
-/*Titles as lists*/
 ol.sierra-docs-ol li{
     font-weight: bold;
     font-size: 1.5rem;
@@ -61,7 +61,7 @@ ol.sierra-docs-ol li{
     }
 }
 
-/*Lists inside lists*/
+/*Lists inside lists used as normal texts*/
 ol.sierra-docs-ol ul{
     list-style: disc inside;
 }
@@ -71,6 +71,13 @@ ol.sierra-docs-ol ul li{
     padding: unset;
     font-family: unset;
     text-decoration: unset;
+}
+/**Lists inside lists used as subtitles*/
+ol.sierra-docs-ol ul.subtitle{
+    list-style: decimal inside;
+}
+ol.sierra-docs-ol ul.subtitle li{
+    font-weight: bold;
 }
 
 .sierra-docs-grid {

@@ -34,8 +34,8 @@
                 and the content to be displayed inside the dropdown.
             </p>
             {#snippet TriggerMenu()}
-                <button use:buttonRipple class="w-10" aria-label="Ellipsis" onclick={() => (openMenu = !openMenu)}>
-                    <i class="fa-solid fa-ellipsis-v text-(--ss-neutral)"></i>
+                <button use:buttonRipple class="text-3xl" aria-label="Menu" onclick={() => (openMenu = !openMenu)}>
+                    <i class="fa-solid fa-bars"></i>
                 </button>
             {/snippet}
             <DropdownContainer bind:open={openMenu} dropdownTrigger={TriggerMenu}>
@@ -57,8 +57,8 @@
                 <\/script>
                 
                 {#snippet TriggerMenu()}
-                    <button use:buttonRipple class="w-10" aria-label="Ellipsis" onclick={() => (openMenu = !openMenu)}>
-                        <i class="fa-solid fa-ellipsis-v"></i>
+                    <button use:buttonRipple aria-label="Menu" onclick={() => (openMenu = !openMenu)}>
+                        <i class="fa-solid fa-bars"></i>
                     </button>
                 {/snippet}
                 <DropdownContainer bind:open={openMenu} dropdownTrigger={TriggerMenu}>
@@ -70,10 +70,10 @@
             <Table title={DropdownTable.title} table={DropdownTable.table}/>
         </section>
         <section id={routes.core.components.children.menus.ids.user_menu} data-title="User Menu" class="space-y-4">
-            <h3 class="font-bold underline">Example: User Menu</h3>
+            <li>User Menu</li>
             {#snippet TriggerUserInfo()}
-                <button use:buttonRipple class="text-3xl" aria-label="Ellipsis" onclick={() => (openUserMenu = !openUserMenu)}>
-                    <i class="fa-solid fa-user text-(--ss-neutral)"></i>
+                <button class="text-3xl" aria-label="User Menu" onclick={() => (openUserMenu = !openUserMenu)}>
+                    <i class="fa-solid fa-user"></i>
                 </button>
             {/snippet}
             <DropdownContainer style={{width:"300px"}} bind:open={openUserMenu} dropdownTrigger={TriggerUserInfo}>
@@ -102,8 +102,8 @@
                 <\/script>
                 
                 {#snippet TriggerUserInfo()}
-                    <button use:buttonRipple class="text-3xl" aria-label="Ellipsis" onclick={() => (openUserMenu = !openUserMenu)}>
-                        <i class="fa-solid fa-user text-(--ss-neutral)"></i>
+                    <button use:buttonRipple class="text-3xl" aria-label="User Menu" onclick={() => (openUserMenu = !openUserMenu)}>
+                        <i class="fa-solid fa-user"></i>
                     </button>
                 {/snippet}
                 <DropdownContainer style={{width:"300px"}} bind:open={openUserMenu} dropdownTrigger={TriggerUserInfo}>
@@ -123,48 +123,12 @@
         
         <section id={routes.core.components.children.menus.ids.tabs_menu} data-title="Tabs" class="space-y-4">
             <li>Tabs</li>
-            <p>
-                Tabs allows you to create a tabbed interface for organizing content into separate views.
-                Users can navigate between different sections of content without leaving the page.
-            </p>
-            {#snippet Home()}
-                <h3>Welcome Home</h3>
-            {/snippet}
-
-            {#snippet Insert()}
-                <h3>Insert Something</h3>
-            {/snippet}
-
-            {#snippet actions()}
-                <button use:buttonRipple class="w-10" aria-label="Ellipsis">
-                    <i class="fa-solid fa-ellipsis-v"></i>
-                </button>
-            {/snippet}
-
-            <Tabs
-                tabs={[
-                    { key: 'Home', title: 'Home', icon: 'fa-home' },
-                    { key: 'Insert', title: 'Insert', icon: 'fa-plus' }
-                ]}
-                snippets={{ Home, Insert }}
-                actions={actions}
-            />
-            <h3>Snippet name should be same as key</h3>
-            <RenderCode
-                lang="svelte"
-                code={`
-                <\script>
-                    import {Tabs, useButtonRipple} from '@sierra-95/svelte-scaffold';
-                <\/script>
-
-                {#snippet Home()}
-                    <h3>Welcome Home</h3>
-                {/snippet}
-
-                {#snippet Insert()}
-                    <h3>Insert Something</h3>
-                {/snippet}
-
+            <p>Tabs allows you to create a tabbed interface for organizing content into separate views.</p>
+            <ul class="subtitle space-y-4">
+                <li>Default Usage</li>
+                <p>Snippets can be used to display different content on the same page route.</p>
+                {#snippet Home()} <h3>Welcome Home</h3>{/snippet}
+                {#snippet Insert()}<h3>Insert Something</h3>{/snippet}
                 {#snippet actions()}
                     <button use:buttonRipple class="w-10" aria-label="Ellipsis">
                         <i class="fa-solid fa-ellipsis-v"></i>
@@ -179,48 +143,75 @@
                     snippets={{ Home, Insert }}
                     actions={actions}
                 />
-            `}/>
-            <p>You can also use Tabs for <code>+layout.svelte</code></p>
-            <Tabs
-                tabs={[
-                    { key: 'menus', title: 'Menus', icon: 'fa-bars', onclick: () => goto(routes.core.components.children.menus.path) },
-                    { key: 'modal', title: 'Modal', icon: 'fa-window-maximize', onclick: () => goto(routes.core.components.children.modal.path) },
-                ]}
-                {active}
-                children={Home}
-                style_surface={{"box-shadow": 'none'}}
-                style_tabrow={{"box-shadow": 'var(--ss-box-shadow)', "border-radius": "0.5rem"}}
-                style_content={{"padding": "10px 0px 0px 0px", "background-color": "transparent"}}
-            />
-            <RenderCode
-                lang="svelte"
-                code={`
-                <\script>
-                    import {page} from '$app/state';
-                    import {goto} from '$app/navigation';
-                    import {Tabs} from '@sierra-95/svelte-scaffold';
+                <h3>Snippet name should be same as key</h3>
+                <RenderCode
+                    lang="svelte"
+                    code={`
+                    <\script>
+                        import {Tabs, useButtonRipple} from '@sierra-95/svelte-scaffold';
+                    <\/script>
 
-                    const {children} = $props();
-                    const active = \$derived.by(() => {
-                        const pathname = page.url.pathname;
-                        if (pathname === routes.core.components.children.menus.path) return 'menus';
-                        if (pathname === routes.core.components.children.modal.path) return 'modal';
-                        return 'table';
-                    });
-                <\/script>
+                    {#snippet Home()} <h3>Welcome Home</h3>{/snippet}
+                    {#snippet Insert()}<h3>Insert Something</h3>{/snippet}
+                    {#snippet actions()}
+                        <button use:buttonRipple class="w-10" aria-label="Ellipsis">
+                            <i class="fa-solid fa-ellipsis-v"></i>
+                        </button>
+                    {/snippet}
 
+                    <Tabs
+                        tabs={[
+                            { key: 'Home', title: 'Home', icon: 'fa-home' },
+                            { key: 'Insert', title: 'Insert', icon: 'fa-plus' }
+                        ]}
+                        snippets={{ Home, Insert }}
+                        actions={actions}
+                    />
+                `}/>
+                <li>+Layout.svelte</li>
+                <p>You can also use Tabs in <code>+layout.svelte</code> to display different page content.</p>
                 <Tabs
                     tabs={[
                         { key: 'menus', title: 'Menus', icon: 'fa-bars', onclick: () => goto(routes.core.components.children.menus.path) },
                         { key: 'modal', title: 'Modal', icon: 'fa-window-maximize', onclick: () => goto(routes.core.components.children.modal.path) },
                     ]}
                     {active}
-                    children={children}
+                    children={Home}
                     style_surface={{"box-shadow": 'none'}}
                     style_tabrow={{"box-shadow": 'var(--ss-box-shadow)', "border-radius": "0.5rem"}}
                     style_content={{"padding": "10px 0px 0px 0px", "background-color": "transparent"}}
                 />
-            `}/>
+                <p>Active should match the key of the active tab.</p>
+                <RenderCode
+                    lang="svelte"
+                    code={`
+                    <\script>
+                        import {page} from '$app/state';
+                        import {goto} from '$app/navigation';
+                        import {Tabs} from '@sierra-95/svelte-scaffold';
+
+                        const {children} = $props();
+                        const active = \$derived.by(() => {
+                            const pathname = page.url.pathname;
+                            if (pathname === routes.core.components.children.menus.path) return 'menus';
+                            if (pathname === routes.core.components.children.modal.path) return 'modal';
+                            return 'table';
+                        });
+                    <\/script>
+
+                    <Tabs
+                        tabs={[
+                            { key: 'menus', title: 'Menus', icon: 'fa-bars', onclick: () => goto(routes.core.components.children.menus.path) },
+                            { key: 'modal', title: 'Modal', icon: 'fa-window-maximize', onclick: () => goto(routes.core.components.children.modal.path) },
+                        ]}
+                        {active}
+                        children={children}
+                        style_surface={{"box-shadow": 'none'}}
+                        style_tabrow={{"box-shadow": 'var(--ss-box-shadow)', "border-radius": "0.5rem"}}
+                        style_content={{"padding": "10px 0px 0px 0px", "background-color": "transparent"}}
+                    />
+                `}/>
+            </ul> 
             <Table title={TabsTable.title} table={TabsTable.table}/>
         </section>
 

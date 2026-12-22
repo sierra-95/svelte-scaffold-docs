@@ -1,5 +1,5 @@
 <script>
-    import {handleRedirect, Button} from '@sierra-95/svelte-scaffold';
+    import {handleRedirect, Button, slidingHighlight, MenuItem} from '@sierra-95/svelte-scaffold';
     import {RenderCode} from '$lib';
     import {routes} from '$lib/assets/company';
 
@@ -21,7 +21,6 @@
     <h1 class="sierra-docs-h1">Scaffold Utils <span>Just call me, i know a guy</span></h1>
 
     <ol class="sierra-docs-ol space-y-4">
-    
         <section id={routes.utils.ids.isValidEmail} data-title="Validate Email" class="space-y-4">
             <li>isValidEmail</li>
             <h3>A utility function for validating email addresses.</h3>
@@ -79,7 +78,7 @@
                     import {handleRedirect} from '@sierra-95/svelte-scaffold';
                 <\/script>
             `}/>
-            <h3>Here is the type definition:</h3>
+            <h3>Type definition:</h3>
             <RenderCode
                 lang="typescript"
                 code={`
@@ -98,60 +97,62 @@
                     };
                 };
             `}/>
-            <h3 class="font-bold">Simple navigation with params</h3>
-            <h3>http://localhost:5173/login?reason=session_expired&retry=true</h3>
-            <RenderCode
-                lang="typescript"
-                code={`
-                handleRedirect({ 
-                    baseUrl: '/login', 
-                    baseParams: { reason: 'session_expired', retry: 'true' } 
-                });
-            `}/>
-            <h3 class="font-bold">Basic redirect</h3>
-            <h3>http://localhost:5173/login?redirectTo=%2Fdashboard</h3>
-            <RenderCode
-                lang="typescript"
-                code={`
-                handleRedirect({ 
-                    baseUrl: '/login', 
-                    redirectTo: { path: '/dashboard' } 
-                });
-            `}/>
-            <h3 class="font-bold">Redirect with params</h3>
-            <h3 class="sierra-text-wrap ">http://localhost:5173/utils?source=admin_panel&redirectTo=%2Fmanage%2Fuser%3Fstatus%3Dpending%26filter%3Demail_verified</h3>
-            <Button onclick={navigate}>Click to test</Button>
-            <RenderCode
-                lang="typescript"
-                code={`
-                handleRedirect({ 
-                    baseUrl: '/login', 
-                    baseParams: { source: 'admin_panel' }, 
-                    redirectTo: { 
-                        path: '/manage/user', 
-                        params: { status: 'pending', filter: 'email_verified' } 
-                    } 
-                });
-            `}/>
-            <h3 class="font-bold">Replace state</h3>
-            <RenderCode
-                lang="typescript"
-                code={`
-                handleRedirect({ 
-                    baseUrl: '/login', 
-                    navigation: { replaceState: true } 
-                });
-            `}/>
-            <h3 class="font-bold">Hard redirect</h3>
-            <h3>By default, <code>handleRedirect</code> uses <code>goto</code>. If <code>softRedirect</code> is set to <code>false</code>, it will use <code>window.location</code> for a hard redirect.</h3>
-            <RenderCode
-                lang="typescript"
-                code={`
-                handleRedirect({ 
-                    baseUrl: '/login', 
-                    navigation: { softRedirect: false } 
-                });
-            `}/>
+            <ul class="subtitle space-y-4">
+                <li>Simple navigation with params</li>
+                <p>http://localhost:5173/login?reason=session_expired&retry=true</p>
+                <RenderCode
+                    lang="typescript"
+                    code={`
+                    handleRedirect({ 
+                        baseUrl: '/login', 
+                        baseParams: { reason: 'session_expired', retry: 'true' } 
+                    });
+                `}/>
+                <li>Basic redirect</li>
+                <p>http://localhost:5173/login?redirectTo=%2Fdashboard</p>
+                <RenderCode
+                    lang="typescript"
+                    code={`
+                    handleRedirect({ 
+                        baseUrl: '/login', 
+                        redirectTo: { path: '/dashboard' } 
+                    });
+                `}/>
+                <li>Redirect with params</li>
+                <p>http://localhost:5173/utils?source=admin_panel&redirectTo=%2Fmanage%2Fuser%3Fstatus%3Dpending%26filter%3Demail_verified</p>
+                <Button onclick={navigate}>Click to test</Button>
+                <RenderCode
+                    lang="typescript"
+                    code={`
+                    handleRedirect({ 
+                        baseUrl: '/login', 
+                        baseParams: { source: 'admin_panel' }, 
+                        redirectTo: { 
+                            path: '/manage/user', 
+                            params: { status: 'pending', filter: 'email_verified' } 
+                        } 
+                    });
+                `}/>
+                <li>Replace state</li>
+                <RenderCode
+                    lang="typescript"
+                    code={`
+                    handleRedirect({ 
+                        baseUrl: '/login', 
+                        navigation: { replaceState: true } 
+                    });
+                `}/>
+                <li>Hard redirect</li>
+                <p>By default, <code>handleRedirect</code> uses <code>goto</code>. If <code>softRedirect</code> is set to <code>false</code>, it will use <code>window.location</code> for a hard redirect.</p>
+                <RenderCode
+                    lang="typescript"
+                    code={`
+                    handleRedirect({ 
+                        baseUrl: '/login', 
+                        navigation: { softRedirect: false } 
+                    });
+                `}/>
+            </ul>
         </section>
         <section id={routes.utils.ids.buttonRipple} data-title="Button Ripple" class="space-y-4">
             <li>Button Ripple</li>
@@ -166,6 +167,43 @@
                 <button use:buttonRipple>Click me</button>
             `}/>
             <Button variant="outlined">Click me (my ripple is in-built)</Button>
+        </section>
+        <section id={routes.utils.ids.slidingHighlight} data-title="Sliding Highlight" class="space-y-4">
+            <li>Sliding Highlight</li>
+            <h3>Sliding Highlight creates a smooth, fluid transition between menu items. Components like 
+                <a href={routes.core.components.children.menus.path + '#' + routes.core.components.children.menus.ids.content_switcher} class="note">Content Switcher</a> and 
+                <a href={routes.core.components.children.menus.path + '#' + routes.core.components.children.menus.ids.dropdown_menu} class="note">Dropdown Menu</a> have it built in.
+            </h3>
+            <ul class="subtitle space-y-4">
+                <li>Without sliding highlight</li>
+                <div style="border: 1px dashed var(--ss-d-s); border-radius: 0.5rem;">
+                    <MenuItem>First Item</MenuItem>
+                    <MenuItem>Second Item</MenuItem>
+                    <MenuItem>Third Item</MenuItem>
+                    <MenuItem>Fourth Item</MenuItem>
+                </div>
+                <li>With sliding highlight <i style="color: var(--ss-success);" class="fa fa-check-circle"></i></li>
+                <div use:slidingHighlight={true} style="position: relative;border: 1px dashed var(--ss-success); border-radius: 0.5rem;">
+                    <MenuItem>First Item</MenuItem>
+                    <MenuItem>Second Item</MenuItem>
+                    <MenuItem>Third Item</MenuItem>
+                    <MenuItem>Fourth Item</MenuItem>
+                </div>
+            </ul>
+            <RenderCode
+                lang="svelte"
+                code={`
+                <\script>
+                    import { slidingHighlight } from '@sierra-95/svelte-scaffold';
+                <\/script>
+
+                <div use:slidingHighlight={true} style="position: relative;">
+                    <MenuItem>First Item</MenuItem>
+                    <MenuItem>Second Item</MenuItem>
+                    <MenuItem>Third Item</MenuItem>
+                    <MenuItem>Fourth Item</MenuItem>
+                </div>
+            `}/>
         </section>
     </ol>
 </main>

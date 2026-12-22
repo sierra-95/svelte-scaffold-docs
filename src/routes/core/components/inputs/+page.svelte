@@ -57,6 +57,28 @@
 				<Input type="email" label="Email Address" placeholder="Enter your email" style={{ "max-width": '300px' }}/>
 				<Input label="Select Date" type="date" style={{ "max-width": '300px' }}/>
 				<Input label="Select Time" type="time" style={{ "max-width": '300px' }}/>
+			</div>
+			<ul class="subtitle space-y-4">
+				<li>Default Usage</li>
+				<RenderCode
+					lang="svelte"
+					code={`
+					<\script>
+						import { Input } from '@sierra-95/svelte-scaffold';
+						let email = '';
+					<\/script>
+
+					<Input 
+						id="email" 
+						type="email" 
+						label="Email Address" 
+						placeholder="Enter your email"
+						bind:value={email}
+						style={{ "max-width": '300px' }}
+					/>
+					
+				`}/>
+				<li>Icon Enabled Input</li>
 				<Input label="Icon Enabled Input" value={randomUUID} readonly
 					iconC={{ 
 						title: 'Copy ID',
@@ -72,51 +94,32 @@
 					}}
 					style={{ "max-width": '400px' }}
 				/>
-			</div>
-			<RenderCode
-				lang="svelte"
-				code={`
-				<\script>
-					import { Input } from '@sierra-95/svelte-scaffold';
-					let email = '';
-				<\/script>
+				<RenderCode
+					lang="svelte"
+					code={`
+					<\script>
+						import { Input } from '@sierra-95/svelte-scaffold';
+						let randomUUID = crypto.randomUUID();
+					<\/script>
 
-				<Input 
-					id="email" 
-					type="email" 
-					label="Email Address" 
-					placeholder="Enter your email"
-					bind:value={email}
-					style={{ "max-width": '300px' }}
-				/>
-				
-			`}/>
-			<h3>The example below shows how to make a copyable input:</h3>
-			<RenderCode
-				lang="svelte"
-				code={`
-				<\script>
-					import { Input } from '@sierra-95/svelte-scaffold';
-					let randomUUID = crypto.randomUUID();
-				<\/script>
-
-				<Input label="Icon Enabled Input" 
-					value={randomUUID} readonly
-					iconC={{ 
-						title: 'Copy ID',
-						name: 'fa-regular fa-copy',
-						size: '18px', 
-						onclick: () => {
-							navigator.clipboard.writeText(randomUUID);
-							addToast({
-								status: 'success',
-								message: 'ID copied to clipboard.'
-							});
-						} 
-					}}
-				/>
-				
-			`}/>
+					<Input label="Icon Enabled Input" 
+						value={randomUUID} readonly
+						iconC={{ 
+							title: 'Copy ID',
+							name: 'fa-regular fa-copy',
+							size: '18px', 
+							onclick: () => {
+								navigator.clipboard.writeText(randomUUID);
+								addToast({
+									status: 'success',
+									message: 'ID copied to clipboard.'
+								});
+							} 
+						}}
+					/>
+					
+				`}/>
+			</ul>
 		</section>
 
 		<section id={routes.core.components.children.inputs.ids.select_input} data-title="Select" class="space-y-4">
@@ -286,17 +289,20 @@
 				code={`
 				<\script>
 					import { onMount } from 'svelte';
-					import { FileInput, fileInputConfig, resetFileInput } from '@sierra-95/svelte-scaffold';
+					import { FileInput, fileInput, resetFileInput } from '@sierra-95/svelte-scaffold';
 				
 					let processing = false; 
+
 					function handleUpload(){
-						const files = $fileInputConfig.selectedFiles;
+						processing = true;
+						const files = \$fileInput.selectedFiles;
 						//process the files here
+						processing = false;
 						resetFileInput();
 					}
 
 					onMount(() => {
-						fileInputConfig.update(store => {
+						fileInput.update(store => {
 							store.sizeConstraint = 5 * 1024 * 1024;
 							store.uploadType = ['Pictures'];
 							return store;

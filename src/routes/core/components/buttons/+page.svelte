@@ -61,9 +61,10 @@
 				</Button>
 				
 			`}/>
-			<div class='space-y-4'>
-				<Button	unstyled style="background-color: #008C8C; color: white; width: 200px;" startIcon="fa-download" class="ss-translate">Export</Button>
+			<ul class='subtitle space-y-4'>
+				<li>Styling your button</li>
 				<h3>You may also customize it via the <strong>style</strong> prop. To avoid side effects, use the <strong>unstyled</strong> prop. You can also add custom classes using the <strong>class</strong> prop.</h3>
+				<Button	unstyled style="background-color: #008C8C; color: white; width: 200px;" startIcon="fa-download" class="ss-translate">Export</Button>
 				<RenderCode
 					lang="svelte"
 					code={`
@@ -73,7 +74,7 @@
 
 					<Button	unstyled style="background-color: #008C8C; color: white; width: 200px;" startIcon="fa-download" class="ss-translate">Export</Button>
 				`}/>
-				<h3>Form Submission Example</h3>
+				<li>Form Submission</li>
 				<RenderCode
 					lang="svelte"
 					code={`
@@ -104,7 +105,7 @@
 						</Button>
 					</form>
 				`}/>
-			</div>
+			</ul>
 			<Table 
 				title = {DefaultButtonTable.title}
 				table = {DefaultButtonTable.table}

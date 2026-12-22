@@ -76,8 +76,8 @@ export const routes = {
           path : components + '/modal',
           ids: {
             getting_started: 'getting-started',
-            static_mode: 'static-mode',
-            dynamic_mode: 'dynamic-mode',
+            default_usage: 'default-usage',
+            render_content: 'render-content',
             modal_api: 'modal-api',
           }
         } as basicPage,
@@ -230,6 +230,7 @@ export const routes = {
       isValidUrl: 'is-valid-url',
       handleRedirect: 'handle-redirect',
       buttonRipple: 'button-ripple',
+      slidingHighlight: 'sliding-highlight',
     }
   } as basicPage,
 };
