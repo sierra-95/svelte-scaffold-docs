@@ -1,27 +1,28 @@
 <script lang="ts">
-    import {filePickerSet, filePickerConfig, Button, Input} from '@sierra-95/svelte-scaffold';
+    import {filePicker,fileInput, Button, Input} from '@sierra-95/svelte-scaffold';
     import type {MediaItem} from '@sierra-95/svelte-scaffold';
     import {RenderCode} from '$lib';
     import {routes} from '$lib/assets/company';
 
     function open(){
-        filePickerSet.update(store => { 
-			store.MenuItems = ['Pictures']
-			store.Actions =['none']
-			return store;
-		});
-        filePickerConfig.update(config => {
-			config.modalOpen = true;
-			return config;
-		});
+        fileInput.update(store => ({ 
+			...store, 
+			uploadType: ['Pictures'],
+		}));
+        filePicker.update(store => ({ 
+			...store, 
+            Actions: ['none'],
+			MenuItems: ['Pictures'],
+			modalOpen: true,
+		}));
     }
     let value = $state('');
 	$effect(()=>{
-		if($filePickerSet.insert.length > 0){
-			for (const item of $filePickerSet.insert as MediaItem[]) {
+		if($filePicker.insert.length > 0 && $filePicker.modalOpen === false){
+			for (const item of $filePicker.insert as MediaItem[]) {
 				value += item.url + ' ';
 			}
-			filePickerSet.update(store => {
+			filePicker.update(store => {
 				store.insert = [];
 				return store;
 			});

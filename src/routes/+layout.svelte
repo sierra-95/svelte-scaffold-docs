@@ -3,7 +3,7 @@
 	import { onMount, tick } from 'svelte';
 	import {page} from '$app/state';
 	import {browser} from '$app/environment';
-	import {Layout, ButtonTheme, theme, isMobile, DropdownContainer, MenuItem, layoutStore, Navigator, mediaServerConfig} from '@sierra-95/svelte-scaffold';
+	import {Layout, ButtonTheme, theme, isMobile, DropdownContainer, MenuItem, layoutStore, Navigator, filePicker} from '@sierra-95/svelte-scaffold';
 	import { favicon, sections, routes, resources } from '$lib/assets/company';
 	import site_webmanifest from '$lib/assets/site.webmanifest';
 	import { Footer, PageMeta } from '$lib';
@@ -16,10 +16,10 @@
 	const isRoot = $derived(page.url.pathname === '/');
 
 	onMount(()=>{
-		mediaServerConfig.update(store => {
-			store.user_id = '550e8400-e29b-41d4-a716-446655440000'; 
-			return store;
-		});
+		filePicker.update(store => ({ 
+			...store, 
+            user_id: '550e8400-e29b-41d4-a716-446655440000',
+		}));
 		layoutStore.update(store =>{
 			store.header = {
 				...store.header,
@@ -119,7 +119,7 @@
 <!-- TOC -->
 {#snippet TOCContent()}
 	<div style="margin-top: 1rem">
-		<em class="text-sm">Guest: {$mediaServerConfig.user_id}</em>
+		<em class="text-sm">Guest: {$filePicker.user_id}</em>
 	</div>
 {/snippet}
 

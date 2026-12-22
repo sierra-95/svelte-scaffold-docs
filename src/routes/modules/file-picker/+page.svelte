@@ -1,21 +1,14 @@
 <script lang="ts">
-    import {onMount} from 'svelte';
-    import {Button, filePickerConfig, filePickerSet} from '@sierra-95/svelte-scaffold';
-    
-    onMount(()=>{
-		filePickerSet.update(store => {
-            store.MenuItems = ['Documents', 'Audio', 'Pictures', 'Videos', 'Others']
-			store.Actions = ['Properties', 'Download']
-			return store;
-		});
-    })
+    import {Button,filePicker} from '@sierra-95/svelte-scaffold';
 
     function open(){
-        filePickerConfig.update(store => { 
-			store.manage = true;
-            store.modalOpen = true;
-            return store;
-		});
+        filePicker.update(store => ({ 
+			...store, 
+            manage: true,
+			MenuItems: ['Documents','Audio','Pictures', 'Videos', 'Others'],
+            Actions: ['Properties', 'Download'],
+			modalOpen: true,
+		}));
     }
 </script>
 
