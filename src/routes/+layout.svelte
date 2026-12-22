@@ -25,6 +25,7 @@
 				...store.header,
 				href: '/',
 				contentRight: headerRightContent,
+				contentMiddle: headerCenterContent,
 			}
 			store.TOC = {
 				...store.TOC,
@@ -41,7 +42,7 @@
 			layoutStore.update(store =>{
 				store.header = {
 					...store.header,
-					title: {text: $isMobile ? '@sierra-95' : '@sierra-95/svelte-scaffold'},
+					title: {text: '@sierra-95/svelte-scaffold'},
 					logo: {
 						...store.header.logo,
 						src: link
@@ -63,6 +64,16 @@
 		}
 	}
 
+	export async function loadPackage() {
+		const response = await fetch(
+			'https://registry.npmjs.org/@sierra-95%2Fsvelte-scaffold/latest'
+		);
+		const packageInfo = await response.json();
+		return {
+			packageVersion: packageInfo.version
+		};
+	}
+
 	onMount(async () => {
 		await tick();
 		const hash = page.url.hash;
@@ -82,6 +93,19 @@
 			}
 		}
 	});
+
+	let packageVersion = $state('');
+    onMount(async () => {
+        try {
+            const response = await fetch(
+                'https://registry.npmjs.org/@sierra-95%2Fsvelte-scaffold/latest'
+            );
+            const data = await response.json();
+            packageVersion = data.version;
+        } catch (error) {
+            console.error('Failed to fetch package version:', error);
+        }
+    });
 </script>
 
 <svelte:head>
@@ -114,6 +138,10 @@
 		<MenuItem onclick={() => window.open(resources.package.github,'_blank','noopener,noreferrer')} leading={{icon: "fa-github", color: githubIconBg}}>Repository</MenuItem>
 		<MenuItem onclick={() => window.open(resources.package.npm,'_blank','noopener,noreferrer')} leading={{icon: "fa-brands fa-npm", color: '#cb3837', size:'20px'}}>Package</MenuItem>
 	</DropdownContainer>
+{/snippet}
+
+{#snippet headerCenterContent()}
+	<a href={resources.package.npm} target="_blank" rel="noopener noreferrer" hidden={$isMobile} style="font-size: 0.9rem; font-weight: bold; border: 1px solid var(--ss-border); padding: 5px 10px; border-radius: 0.25rem;">V{packageVersion}</a>
 {/snippet}
 
 <!-- TOC -->
