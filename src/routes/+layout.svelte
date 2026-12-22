@@ -20,6 +20,10 @@
             user_id: '550e8400-e29b-41d4-a716-446655440000',
 		}));
 		layoutStore.update(store =>{
+			store.palette = {
+				primary: '#FF3E00',
+				accent: '#ff7a4d'
+			}
 			store.header = {
 				...store.header,
 				href: '/',
@@ -29,10 +33,6 @@
 			store.TOC = {
 				...store.TOC,
 				content: TOCContent
-			}
-			store.menu = {
-				...store.menu,
-				activeIconColor: '#FF3E00'
 			}
 			store.sections = sections;
 			store.routes = routes;
@@ -119,7 +119,7 @@
 <!-- Settings Menu -->
 {#snippet TriggerMenu()}
 	<button class="w-10 text-xl" aria-label="Ellipsis" onclick={() => (openMenu = !openMenu)}>
-		<i class="fa-solid fa-cog" style="transition: transform 0.5s ease; transform: rotate({openMenu ? 90 : 0}deg); color: #ff7a4d; font-size: 18px"></i>
+		<i class="fa-solid fa-cog" style="transition: transform 0.5s ease; transform: rotate({openMenu ? 90 : 0}deg); color: {$layoutStore.palette.accent}; font-size: 18px"></i>
 	</button>
 {/snippet}
 {#snippet headerRightContent()}
@@ -132,7 +132,7 @@
 {/snippet}
 
 {#snippet headerLeftContent()}
-	<a href={resources.package.npm} target="_blank" rel="noopener noreferrer" hidden={$isMobile} style="font-size: 0.9rem; font-weight: bold; border: 1px solid var(--ss-border); padding: 2px 10px; border-radius: 0.25rem;color: #ff7a4d">V{packageVersion}</a>
+	<a href={resources.package.npm} target="_blank" rel="noopener noreferrer" hidden={$isMobile} style="font-size: 0.9rem; font-weight: bold; border: 1px solid var(--ss-border); padding: 2px 10px; border-radius: 0.25rem;color: {$layoutStore.palette.accent}">V{packageVersion}</a>
 {/snippet}
 
 <!-- TOC -->
