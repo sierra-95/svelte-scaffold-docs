@@ -10,62 +10,64 @@
     <ol class="sierra-docs-ol"> 
         <section id={routes.modules.layout.children.features.children.structure.ids.header_options} data-title="Header Options" class="space-y-4 mb-10">
             <li>Header Options</li>
-            <h2 class="sierra-docs-h2">1. Header Content</h2>
-            <h3>The header can carry much more content, including searchbars, theme switchers, and more.</h3>
-            <RenderCode
-                lang="svelte"
-                code={`
-                <\script>
-                    import {ButtonTheme, SearchBar} from '@sierra-95/svelte-scaffold'
+            <ul class="subtitle space-y-4">
+                <li>Header Content</li>
+                <h3>The header can carry much more content, including searchbars, theme switchers, and more.</h3>
+                <RenderCode
+                    lang="svelte"
+                    code={`
+                    <\script>
+                        import {ButtonTheme, SearchBar} from '@sierra-95/svelte-scaffold'
 
-                    let { children } = $props();
+                        let { children } = $props();
 
-                    onMount(()=>{
-                        layoutStore.update(store => {
-                            store.header = {
-                                ...store.header,
-                                store.contentCenter = headerCenterContent;
-                                store.contentRight = headerRightContent;
-                            };
-                            return store;
-                        });
-                    })
-                <\/script>
+                        onMount(()=>{
+                            layoutStore.update(store => {
+                                store.header = {
+                                    ...store.header,
+                                    store.contentCenter = headerCenterContent;
+                                    store.contentRight = headerRightContent;
+                                };
+                                return store;
+                            });
+                        })
+                    <\/script>
 
-                {#snippet headerCenterContent()}
-                    <SearchBar/>
-                {/snippet}
+                    {#snippet headerCenterContent()}
+                        <SearchBar/>
+                    {/snippet}
 
-                {#snippet headerRightContent()}
-                    <ButtonTheme />
-                {/snippet}
-            `}/>
-            <h2 class="sierra-docs-h2">2. Header Dropdown</h2>
-            <h3>Usage of this feature is upto the developer</h3>
-            <RenderCode
-                lang="svelte"
-                code={`
-                <\script>
-                    let { children } = $props();
+                    {#snippet headerRightContent()}
+                        <ButtonTheme />
+                    {/snippet}
+                `}/>
+                <li>Header Dropdown</li>
+                <h3>Usage of this feature is upto the developer</h3>
+                <RenderCode
+                    lang="svelte"
+                    code={`
+                    <\script>
+                        let { children } = $props();
 
-                    onMount(()=>{
-                        layoutStore.update(store => {
-                            store.dropdown = {
-                                ...store.dropdown,
-                                activate: true,
-                                content: dropdownContent
-                            };
-                            return store;
-                        });
-                    })
-                <\/script>
+                        onMount(()=>{
+                            layoutStore.update(store => {
+                                store.dropdown = {
+                                    ...store.dropdown,
+                                    activate: true,
+                                    content: dropdownContent
+                                };
+                                return store;
+                            });
+                        })
+                    <\/script>
 
-                {#snippet dropdownContent()}
-	                <div class="w-80">
-                        <h2>Dropdown Content</h2>
-                    </div>
-                {/snippet}
-            `}/>
+                    {#snippet dropdownContent()}
+                        <div class="w-80">
+                            <h2>Dropdown Content</h2>
+                        </div>
+                    {/snippet}
+                `}/>
+            </ul>
         </section>
 
         <section id={routes.modules.layout.children.features.children.structure.ids.tree_menu}  data-title="Tree Menu" class="space-y-4 mb-10">

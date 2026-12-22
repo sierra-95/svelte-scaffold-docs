@@ -138,40 +138,42 @@
 
         <section id={routes.core.utilities.ids.dividers} data-title="Dividers" class="space-y-4">
             <li>Dividers</li>
-            <h3 class="font-bold">1. Horizontal Rule</h3>
-            <div><Hr style={{color: "var(--ss-warning)", width: "90%" }} /></div>
-            <RenderCode
-                lang="svelte"
-                code={`
-                <\script>
-                    import { Hr } from '@sierra-95/svelte-scaffold';
-                <\/script>
-                
-                <Hr style={{color: "var(--ss-warning)", width: "90%" }} />
-            `}/>
-            <Table title={HrTable.title} table={HrTable.table}/>
-            <h3 class="font-bold">2. Horizontal Split</h3>
-            <HrSplit style={{'background-color': "var(--ss-neutral)", color: "var(--ss-success)", margin: "1rem"}}>Split HR</HrSplit>
-            <RenderCode
-                lang="svelte"
-                code={`
-                <\script>
-                    import { HrSplit } from '@sierra-95/svelte-scaffold';
-                <\/script>
-                
+            <ul class="subtitle space-y-4">
+                <li>Horizontal Rule</li>
+                <div><Hr style={{color: "var(--ss-warning)", width: "90%" }} /></div>
+                <RenderCode
+                    lang="svelte"
+                    code={`
+                    <\script>
+                        import { Hr } from '@sierra-95/svelte-scaffold';
+                    <\/script>
+                    
+                    <Hr style={{color: "var(--ss-warning)", width: "90%" }} />
+                `}/>
+                <Table title={HrTable.title} table={HrTable.table}/>
+                <li>Horizontal Split</li>
                 <HrSplit style={{'background-color': "var(--ss-neutral)", color: "var(--ss-success)", margin: "1rem"}}>Split HR</HrSplit>
-            `}/>
-            <Table title={HrSplitTable.title} table={HrSplitTable.table}/>
-            <h3 class="font-bold">3. Vertical Rule</h3>
-            <RenderCode
-                lang="svelte"
-                code={`
-                <\script>
-                    import { Vr } from '@sierra-95/svelte-scaffold';
-                <\/script>
-                <Vr/>
-            `}/>
-            <Table title={VrTable.title} table={VrTable.table}/>
+                <RenderCode
+                    lang="svelte"
+                    code={`
+                    <\script>
+                        import { HrSplit } from '@sierra-95/svelte-scaffold';
+                    <\/script>
+                    
+                    <HrSplit style={{'background-color': "var(--ss-neutral)", color: "var(--ss-success)", margin: "1rem"}}>Split HR</HrSplit>
+                `}/>
+                <Table title={HrSplitTable.title} table={HrSplitTable.table}/>
+                <li>Vertical Rule</li>
+                <RenderCode
+                    lang="svelte"
+                    code={`
+                    <\script>
+                        import { Vr } from '@sierra-95/svelte-scaffold';
+                    <\/script>
+                    <Vr/>
+                `}/>
+                <Table title={VrTable.title} table={VrTable.table}/>
+            </ul>
         </section>
 
         <section id={routes.core.utilities.ids.timezones} data-title="Timezones" class="space-y-4">
