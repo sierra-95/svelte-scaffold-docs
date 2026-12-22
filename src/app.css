@@ -42,6 +42,9 @@ h2.sierra-docs-h2{
     h1.sierra-docs-h1{
         font-size: 1.5rem;
     }
+    #sierra-table{
+        overflow-x: auto;
+    }
 }
 
 /*Titles as lists*/

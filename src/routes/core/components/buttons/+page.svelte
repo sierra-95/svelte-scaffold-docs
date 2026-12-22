@@ -106,10 +106,7 @@
 					</form>
 				`}/>
 			</ul>
-			<Table 
-				title = {DefaultButtonTable.title}
-				table = {DefaultButtonTable.table}
-			/>
+			<Table title = {DefaultButtonTable.title} table = {DefaultButtonTable.table}/>
 		</section>
 		<section id={routes.core.components.children.buttons.ids.custom_button} data-title="Custom Buttons" class="space-y-4">
 			<li>Custom Buttons</li>

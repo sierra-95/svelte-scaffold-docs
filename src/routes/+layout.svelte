@@ -24,8 +24,8 @@
 			store.header = {
 				...store.header,
 				href: '/',
+				contentLeft: headerLeftContent,
 				contentRight: headerRightContent,
-				contentMiddle: headerCenterContent,
 			}
 			store.TOC = {
 				...store.TOC,
@@ -62,16 +62,6 @@
 		if (sectionElement) {
 			sectionElement.scrollIntoView({ behavior: 'smooth' });
 		}
-	}
-
-	export async function loadPackage() {
-		const response = await fetch(
-			'https://registry.npmjs.org/@sierra-95%2Fsvelte-scaffold/latest'
-		);
-		const packageInfo = await response.json();
-		return {
-			packageVersion: packageInfo.version
-		};
 	}
 
 	onMount(async () => {
@@ -140,8 +130,8 @@
 	</DropdownContainer>
 {/snippet}
 
-{#snippet headerCenterContent()}
-	<a href={resources.package.npm} target="_blank" rel="noopener noreferrer" hidden={$isMobile} style="font-size: 0.9rem; font-weight: bold; border: 1px solid var(--ss-border); padding: 5px 10px; border-radius: 0.25rem;">V{packageVersion}</a>
+{#snippet headerLeftContent()}
+	<a href={resources.package.npm} target="_blank" rel="noopener noreferrer" hidden={$isMobile} style="font-size: 0.9rem; font-weight: bold; border: 1px solid var(--ss-border); padding: 2px 10px; border-radius: 0.25rem;">V{packageVersion}</a>
 {/snippet}
 
 <!-- TOC -->
