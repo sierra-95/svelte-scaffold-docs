@@ -141,6 +141,7 @@ export const routes = {
         viewing_content: 'viewing-content',
         inserting_images: 'inserting-images',
         supported_styles: 'supported-styles',
+        editor_api: 'editor-api',
       }
     } as basicPage,
 
@@ -217,8 +218,12 @@ export const routes = {
     ids: {
       device_width: 'device-width',
       isLoading: 'is-loading',
-      isLoggedIn: 'is-logged-in',
       theme_store: 'theme-store',
+      file_input_store: 'file-input-store',
+      file_picker_store: 'file-picker-store',
+      editor_store: 'editor-store',
+      layout_store: 'layout-store',
+      modal_store: 'modal-store',
     }
   } as basicPage,
 

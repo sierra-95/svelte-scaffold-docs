@@ -1,8 +1,7 @@
 <script>
-    import {modalStore,Button, Input, Table} from '@sierra-95/svelte-scaffold';
+    import {modalStore,Button, Input} from '@sierra-95/svelte-scaffold';
     import {RenderCode} from '$lib';
     import { favicon, routes } from '$lib/assets/company';
-    import { title, table } from './table';
 
     let value = '';
     function triggerPlainModal() {
@@ -162,9 +161,8 @@
         </ul>
 
         <section id={routes.core.components.children.modal.ids.modal_api} data-title="Modal API" class="space-y-4">
-            <li>Modal API</li>
-            <h3>Use <code class="note">modalStore.update()</code> for optional properties to keep defaults</h3>
-            <Table {title} {table}/>
+            <li>Modal API</li>            
+            <p>Refer to <a href={routes.stores.path + '#' + routes.stores.ids.modal_store} class="note">this</a> for the Modal API.</p>
         </section>
     </ol>
 </main>

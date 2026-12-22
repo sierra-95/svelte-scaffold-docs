@@ -7,8 +7,7 @@
 	} from '@sierra-95/svelte-scaffold';
 	import {RenderCode} from '$lib';
 	import { routes } from '$lib/assets/company';
-	import { inputsTable, fileInputDocumentListTable, 
-		SearchBarTable, fileInputUploadTypeTable, CheckboxTable, inputsStyleTable } from './table';
+	import { inputsTable,SearchBarTable, CheckboxTable, inputsStyleTable } from './table';
 
 	let new_password = 'xyz1234';
 	let confirm_password = 'vvv1234ß';
@@ -280,10 +279,11 @@
 		<section id={routes.core.components.children.inputs.ids.file_input} data-title="File Input" class="space-y-4">
 			<li>File Input</li>
 			<FileInput bind:processing onclick={handleUpload}  />
-			<h3>Incase any errors occur during upload,
+			<p>Incase any errors occur during upload,
 				<a href={routes.core.features.children.toast_manager.path} class="note">Toast Manager</a>
 				will display it. Ensure its imported and added to your root layout.
-			</h3>
+			</p>
+			<p>Refer to <a href={routes.stores.path + '#' + routes.stores.ids.file_input_store} class="note">this</a> for the File Input API.</p>
 			<RenderCode
 				lang="svelte"
 				code={`
@@ -311,8 +311,6 @@
 				<\/script>
 				<FileInput bind:processing onclick={handleUpload}  />
 			`}/>
-			<Table table={fileInputUploadTypeTable.table}/>
-			<Table table={fileInputDocumentListTable.table}/>
 		</section>
 
 		<section id={routes.core.components.children.inputs.ids.ist_api} data-title="Input, Select, TextArea API" class="space-y-4">

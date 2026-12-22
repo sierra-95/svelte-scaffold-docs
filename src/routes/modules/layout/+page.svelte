@@ -12,9 +12,9 @@
     </h3>
 
     <ol class="sierra-docs-ol space-y-4">
-        <section>
+        <section id={routes.modules.layout.base+'-why'} data-title="Why Use the Layout?" class="space-y-4">
             <li>Why Use the Layout?</li>
-            <ul class="list-disc list-inside space-y-2">
+            <ul class="list-disc list-inside space-y-4">
                 <li>Prebuilt responsive layout with header, side menu, and content area.</li>
                 <li>In-built 
                     <ul class="list-disc list-inside space-y-2 ml-5">
@@ -34,6 +34,10 @@
                     </ul>
                 </li>
             </ul>
+        </section>
+        <section id={routes.modules.layout.base+'-api'} data-title="Layout API" class="space-y-4">
+            <li>Layout API</li>            
+            <p>Refer to <a href={routes.stores.path + '#' + routes.stores.ids.layout_store} class="note">this</a> for the Layout API.</p>
         </section>
     </ol>
 </section>

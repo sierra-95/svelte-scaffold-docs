@@ -198,5 +198,9 @@
 
             `}/>
         </section>
+        <section id={routes.modules.editor.ids.editor_api} data-title="Editor API" class="space-y-4">
+            <li>Editor API</li>
+            <p>Refer to <a href={routes.stores.path + '#' + routes.stores.ids.editor_store} class="note">this</a> for the Editor API.</p>
+        </section>
     </ol>
 </main>

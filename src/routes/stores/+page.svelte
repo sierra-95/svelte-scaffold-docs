@@ -1,7 +1,8 @@
 <script>
-    import {isLoading, Button} from '@sierra-95/svelte-scaffold';
+    import {isLoading, Button, Table} from '@sierra-95/svelte-scaffold';
     import {RenderCode} from '$lib';
 	import {routes} from '$lib/assets/company';
+	import {EditorStoreTable, FileInputStoreTable, FilePickerStoreTable, LayoutStoreTable, ModalStoreTable} from './table';
 
     function toggleLoading() {
         isLoading.update((value) => !value);
@@ -53,26 +54,6 @@
 				<\/script>
 			`}/>
 		</section>
-	
-		<section id={routes.stores.ids.isLoggedIn} data-title="App Authentication" class="space-y-4">
-			<li>isLoggedIn</li>
-			<h3>Default value is <code>null</code></h3>
-			<RenderCode
-				lang="svelte"
-				code={`
-				<\script>
-					import { isLoggedIn } from '@sierra-95/svelte-scaffold';
-					const {data} = $props();
-					$: if (data?.user) {
-						isLoggedIn.set(true);
-					}
-				<\/script>
-
-				{#if $isLoggedIn}
-					<p>Welcome back!</p>
-				{/if}
-			`}/>
-		</section>
 
 		<section id={routes.stores.ids.theme_store} data-title="Theme Store" class="space-y-4">
 			<li>Theme Store</li>
@@ -93,6 +74,26 @@
 
 			`}/>
 			<h3>Note that updates made to the store are also saved to localStorage, ensuring they persist.</h3>
+		</section>
+		<section id={routes.stores.ids.file_input_store} data-title="File Input Store" class="space-y-4">
+			<li>File Input Store</li>
+			<Table table = {FileInputStoreTable.table}/>
+		</section>
+		<section id={routes.stores.ids.modal_store} data-title="Modal Store" class="space-y-4">
+			<li>Modal Store</li>
+			<Table table = {ModalStoreTable.table}/>
+		</section>
+		<section id={routes.stores.ids.editor_store} data-title="Editor Store" class="space-y-4">
+			<li>Editor Store</li>
+			<Table table = {EditorStoreTable.table}/>
+		</section>
+		<section id={routes.stores.ids.file_picker_store} data-title="File Picker Store" class="space-y-4">
+			<li>File Picker Store</li>
+			<Table table = {FilePickerStoreTable.table}/>
+		</section>
+		<section id={routes.stores.ids.layout_store} data-title="Layout Store" class="space-y-4">
+			<li>Layout Store</li>
+			<Table table = {LayoutStoreTable.table}/>
 		</section>
 	</ol>
 </main>

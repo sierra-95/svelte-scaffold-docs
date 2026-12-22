@@ -1,34 +1,3 @@
-export const fileInputUploadTypeTable = {
-    table: {
-        headers: ['Name', 'type', 'Default', 'Description'],
-        rows: [
-            [
-                { content: "uploadType" },
-                { content: "Array"},
-                { content: "['image','video','audio','documents', 'others']" },
-                { content: "Decides the types of files allowed for upload"}
-            ]
-        ]
-    }
-};
-
-export const fileInputDocumentListTable = {
-    table: {
-        headers: ['Documents list'],
-        rows: [
-            [
-                { content: `
-                    ['application/pdf',
-                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                    'application/vnd.ms-excel',
-                    'text/plain']
-                `}
-            ]
-        ]
-    }
-};
-
 export const inputsTable = {
     title: {
         name: "Components API"
