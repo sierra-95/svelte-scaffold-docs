@@ -3,15 +3,14 @@
 	import { onMount, tick } from 'svelte';
 	import {page} from '$app/state';
 	import {browser} from '$app/environment';
-	import {Layout, ButtonTheme, theme, isMobile, DropdownContainer, MenuItem, layoutStore, Navigator, filePicker} from '@sierra-95/svelte-scaffold';
+	import {Layout, ButtonTheme, theme, isMobile, DropdownContainer, MenuItem, layoutStore, Navigator, filePicker, Hr} from '@sierra-95/svelte-scaffold';
 	import { favicon, sections, routes, resources } from '$lib/assets/company';
 	import site_webmanifest from '$lib/assets/site.webmanifest';
 	import { Footer, PageMeta } from '$lib';
 
 	let { children } = $props();
 
-	let openMenu = $state(false);
-	const link = $derived(`https://files.michaelmachohi.com/logos/michaelmachohi.${$theme === 'light' ? 'dark' : 'light'}.png`);
+	let openMenu = $state(true);
 	const githubIconBg = $derived($theme === 'light' ? '#181717' : '#ffffff');
 	const isRoot = $derived(page.url.pathname === '/');
 
@@ -31,6 +30,10 @@
 				...store.TOC,
 				content: TOCContent
 			}
+			store.menu = {
+				...store.menu,
+				activeIconColor: '#FF3E00'
+			}
 			store.sections = sections;
 			store.routes = routes;
 			return store;
@@ -45,7 +48,7 @@
 					title: {text: '@sierra-95/svelte-scaffold'},
 					logo: {
 						...store.header.logo,
-						src: link
+						src: "https://files.michaelmachohi.com/svelte-scaffold/svelte-scaffold.png"
 					},
 				}
 				store.content = {
@@ -116,22 +119,20 @@
 <!-- Settings Menu -->
 {#snippet TriggerMenu()}
 	<button class="w-10 text-xl" aria-label="Ellipsis" onclick={() => (openMenu = !openMenu)}>
-		<i class="fa-solid fa-cog text-(--ss-neutral)" style="transition: transform 0.5s ease; transform: rotate({openMenu ? 90 : 0}deg);"></i>
+		<i class="fa-solid fa-cog" style="transition: transform 0.5s ease; transform: rotate({openMenu ? 90 : 0}deg); color: #ff7a4d; font-size: 18px"></i>
 	</button>
 {/snippet}
 {#snippet headerRightContent()}
-	<DropdownContainer style={{top: '40px'}}  bind:open={openMenu} dropdownTrigger={TriggerMenu}>		
-		<div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: center; padding: 0.5rem 0rem;">
-			<p style="font-size: 0.9rem;">Theme <span style="color: var(--ss-neutral);font-family:  'TrenchSlab Regular', sans-serif;">{$theme}</span></p>
-			<ButtonTheme />
-		</div>
+	<DropdownContainer style={{top: '40px', width: "200px"}}  bind:open={openMenu} dropdownTrigger={TriggerMenu}>		
+		<div class="mt-4"><ButtonTheme /></div>
+		<Hr style={{color: 'var(--ss-l-t)'}}/>
 		<MenuItem onclick={() => window.open(resources.package.github,'_blank','noopener,noreferrer')} leading={{icon: "fa-github", color: githubIconBg}}>Repository</MenuItem>
 		<MenuItem onclick={() => window.open(resources.package.npm,'_blank','noopener,noreferrer')} leading={{icon: "fa-brands fa-npm", color: '#cb3837', size:'20px'}}>Package</MenuItem>
 	</DropdownContainer>
 {/snippet}
 
 {#snippet headerLeftContent()}
-	<a href={resources.package.npm} target="_blank" rel="noopener noreferrer" hidden={$isMobile} style="font-size: 0.9rem; font-weight: bold; border: 1px solid var(--ss-border); padding: 2px 10px; border-radius: 0.25rem;">V{packageVersion}</a>
+	<a href={resources.package.npm} target="_blank" rel="noopener noreferrer" hidden={$isMobile} style="font-size: 0.9rem; font-weight: bold; border: 1px solid var(--ss-border); padding: 2px 10px; border-radius: 0.25rem;color: #ff7a4d">V{packageVersion}</a>
 {/snippet}
 
 <!-- TOC -->
