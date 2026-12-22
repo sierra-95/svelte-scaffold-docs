@@ -10,7 +10,7 @@
 
 	let { children } = $props();
 
-	let openMenu = $state(true);
+	let openMenu = $state(false);
 	const githubIconBg = $derived($theme === 'light' ? '#181717' : '#ffffff');
 	const isRoot = $derived(page.url.pathname === '/');
 
@@ -123,11 +123,10 @@
 	</button>
 {/snippet}
 {#snippet headerRightContent()}
-	<DropdownContainer style={{top: '40px', width: "200px"}}  bind:open={openMenu} dropdownTrigger={TriggerMenu}>		
-		<div class="mt-4"><ButtonTheme /></div>
-		<Hr style={{color: 'var(--ss-l-t)'}}/>
+	<DropdownContainer style={{top: '40px'}}  bind:open={openMenu} dropdownTrigger={TriggerMenu}>		
 		<MenuItem onclick={() => window.open(resources.package.github,'_blank','noopener,noreferrer')} leading={{icon: "fa-github", color: githubIconBg}}>Repository</MenuItem>
 		<MenuItem onclick={() => window.open(resources.package.npm,'_blank','noopener,noreferrer')} leading={{icon: "fa-brands fa-npm", color: '#cb3837', size:'20px'}}>Package</MenuItem>
+		<div style="display: flex; gap: 1rem; align-items: center; padding: 1rem">Theme<ButtonTheme /></div>
 	</DropdownContainer>
 {/snippet}
 

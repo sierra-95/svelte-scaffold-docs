@@ -19,14 +19,14 @@
   let copied = $state(false);
   let canExpand = $state(false);
   let expanded = $state(false);
-  //dracula, everforest-dark, one-dark-pro, 
-  //github-light light-plus
+  //dark-plus, synthwave-84, everforest-dark
+  //light-plus, github-light
   async function setupHighlighter() {
-    _theme = $theme === 'light' ? 'github-light' : 'everforest-dark';
+    _theme = $theme === 'light' ? 'light-plus' : 'dark-plus';
 
     if (!highlighter) {
       highlighter = await createHighlighter({
-        themes: ['github-light', 'everforest-dark'],
+        themes: ['light-plus', 'dark-plus'],
         langs: [lang]
       });
     }

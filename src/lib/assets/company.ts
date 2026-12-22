@@ -1,10 +1,7 @@
 export { sections } from './conf/sections';
 export { routes } from './conf/routes';
 
-const base_url="https://files.michaelmachohi.com/logos/";
-export const favicon = `${base_url}faviconV2/`;
-
-
+export const favicon = `https://files.michaelmachohi.com/svelte-scaffold/favicon_io/`;
 export const resources = {
     social:{
         github: "https://github.com/sierra-95",
