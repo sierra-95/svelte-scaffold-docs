@@ -53,7 +53,7 @@
 				}
 				store.content = {
 					...store.content,
-					padding: isRoot ? '0px 20px 20px 20px' : '20px'
+					padding: isRoot ? '0px' : '20px'
 				}
 				return store;
 			})
@@ -156,8 +156,10 @@
 <Layout>
 	<div id={targetId}></div>
 	{@render children()}
-	<PageMeta/>
-	<Navigator/>
-	<Footer/>
+	<div style:padding={isRoot ? '0 20px 20px' : null}>
+		<PageMeta/>
+		<Navigator/>
+		<Footer/>
+	</div>
 </Layout>
 

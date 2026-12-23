@@ -22,7 +22,7 @@
         plug in a module, and get straight to the good part.
       </p>
       <div class="hero-actions">
-        <Button class="ss-translate" style="background-color: var(--accent-blue); color:#132033 " startIcon="fa fa-arrow-up-right-from-square" onclick={() => goto(routes.installation.path)}>Get Started</Button>
+        <Button class="ss-translate" style="background-color: var(--accent); color:#1c0d07" startIcon="fa fa-arrow-up-right-from-square" onclick={() => goto(routes.installation.path)}>Get Started</Button>
         <Button class="ss-translate" style="border-color: #41463e;color: #f6f6ef;" variant="outlined" onclick={() => goto(routes.modules.editor.path)}>Explore Modules</Button>
       </div>
       <div class="hero-footnote">Why build it twice? You already know how this ends..</div>
@@ -44,7 +44,7 @@
           <div class="preview-title">A head start<br />looks good on you.</div>
           <div class="preview-rule"></div>
           <div class="preview-row">
-            <div title="Explore Components" role="none" on:click={() => goto(routes.core.components.base)} class="preview-tile ss-translate"  style="border-color: var(--ss-neutral);"><i class="fa-solid fa-puzzle-piece"></i><small>Components</small></div>
+            <div title="Explore Components" role="none" on:click={() => goto(routes.core.components.base)} class="preview-tile ss-translate"  style="border-color: var(--accent);"><i class="fa-solid fa-puzzle-piece"></i><small>Components</small></div>
             <div title="Explore Modules" role="none" on:click={() => goto(routes.modules.editor.path)} class="preview-tile ss-translate" style="border-color: var(--ss-success);"><i class="fa-solid fa-layer-group"></i><small>Modules</small></div>
             <div title="Explore Stores" role="none" on:click={() => goto(routes.stores.path)} class="preview-tile ss-translate" style="border-color: var(--ss-warning);"><i class="fa-solid fa-store"></i><small>Stores</small></div>
           </div>
@@ -66,10 +66,7 @@
   .landing-page {
     --ink: #171a22;
     --muted: #727985;
-    --accent-blue: #72b7ff;
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: clamp(1.25rem, 4vw, 3.5rem);
+    --accent: #ff3e00;
     color: var(--ink);
   }
 
@@ -78,13 +75,11 @@
     display: grid;
     grid-template-columns: 1.04fr 0.96fr;
     align-items: center;
-    min-height: 510px;
+    min-height: calc(100svh - 60px);
     overflow: hidden;
     isolation: isolate;
     padding: clamp(2rem, 5vw, 4.5rem);
-    border: 1px solid #252e3c;
-    border-radius: 28px;
-    background: #111722;
+    background: #171311;
     color: #f6f6ef;
   }
 
@@ -92,7 +87,7 @@
     position: absolute;
     z-index: -1;
     inset: 0;
-    background: radial-gradient(ellipse at 76% 52%, rgb(66 139 220 / 22%), transparent 42%),
+    background: radial-gradient(ellipse at 76% 52%, rgb(255 62 0 / 20%), transparent 42%),
       linear-gradient(125deg, transparent 40%, rgb(255 255 255 / 2%));
     content: '';
   }
@@ -125,8 +120,8 @@
     height: 8px;
     flex: 0 0 auto;
     border-radius: 50%;
-    background: var(--accent-blue);
-    box-shadow: 0 0 14px rgb(114 183 255 / 60%);
+    background: var(--accent);
+    box-shadow: 0 0 14px rgb(255 62 0 / 60%);
   }
 
   .hero-copy h1 {
@@ -139,7 +134,7 @@
   }
 
   .hero-copy h1 span {
-    color: var(--accent-blue);
+    color: var(--accent);
   }
 
   .hero-description {
@@ -178,7 +173,7 @@
     width: 78%;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: radial-gradient(circle, rgb(83 161 245 / 22%), rgb(124 147 255 / 10%) 45%, transparent 70%);
+    background: radial-gradient(circle, rgb(255 62 0 / 24%), rgb(255 122 77 / 10%) 45%, transparent 70%);
     filter: blur(10px);
   }
 
@@ -310,8 +305,8 @@
     place-items: center;
     margin-left: auto;
     border-radius: 50%;
-    background: #24334a;
-    color: var(--accent-blue);
+    background: #2b211d;
+    color: var(--accent);
     font-size: 0.8rem;
   }
 
@@ -332,7 +327,7 @@
     padding: 0.7rem 0.85rem;
     border: 1px solid rgb(255 255 255 / 15%);
     border-radius: 999px;
-    background: rgb(30 40 56 / 88%);
+    background: rgb(48 36 31 / 88%);
     transform: rotate(5deg);
   }
 
@@ -347,7 +342,7 @@
     padding: 0.7rem 0.85rem;
     border: 1px solid rgb(255 255 255 / 15%);
     border-radius: 999px;
-    background: rgb(30 40 56 / 88%);
+    background: rgb(48 36 31 / 88%);
     transform: rotate(-4deg);
   }
 
@@ -361,8 +356,8 @@
     align-content: center;
     justify-content: center;
     border-radius: 50%;
-    background: var(--accent-blue);
-    color: #14243a;
+    background: var(--accent);
+    color: #1c0d07;
     font-size: 0.55rem;
     font-weight: 900;
     letter-spacing: 0.08em;
@@ -401,17 +396,10 @@
   }
 
   @media (max-width: 680px) {
-    .landing-page {
-      padding: 0rem;
-    }
-
     .hero-panel {
-      width: calc(100% + 2rem);
       grid-template-columns: 1fr;
       gap: 0.5rem;
-      margin-inline: -1rem;
       padding: 2.1rem 1.25rem 1rem;
-      border-radius: 0;
     }
 
     .eyebrow {

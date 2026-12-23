@@ -27,7 +27,7 @@
         font-size: 0.9rem;
     }
     .footer-section a:hover {
-        color: var(--ss-neutral)
+        color: #ff7a4d
     }
     .footer-section i {
         margin-right: 0.5rem;
