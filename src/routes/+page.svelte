@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { routes } from '$lib/assets/company';
-  import { Button } from '@sierra-95/svelte-scaffold';
+  import { Button, theme } from '@sierra-95/svelte-scaffold';
 </script>
 
 <svelte:head>
@@ -12,7 +12,7 @@
   />
 </svelte:head>
 
-<div class="landing-page">
+<div class="landing-page" class:light={$theme === 'light'}>
   <section class="hero-panel">
     <div class="hero-copy">
       <div class="eyebrow"><span class="eyebrow-dot"></span>You Belong</div>
@@ -23,7 +23,7 @@
       </p>
       <div class="hero-actions">
         <Button class="ss-translate" style="background-color: var(--accent); color:#1c0d07" startIcon="fa fa-arrow-up-right-from-square" onclick={() => goto(routes.installation.path)}>Get Started</Button>
-        <Button class="ss-translate" style="border-color: #41463e;color: #f6f6ef;" variant="outlined" onclick={() => goto(routes.modules.editor.path)}>Explore Modules</Button>
+        <Button class="ss-translate" style="border-color: var(--hero-line);color: var(--hero-text);" variant="outlined" onclick={() => goto(routes.modules.editor.path)}>Explore Modules</Button>
       </div>
       <div class="hero-footnote">Why build it twice? You already know how this ends..</div>
     </div>
@@ -65,9 +65,33 @@
 <style>
   .landing-page {
     --ink: #171a22;
-    --muted: #727985;
     --accent: #ff3e00;
+    --hero-bg: #171311;
+    --hero-text: #f6f6ef;
+    --hero-muted: #b4b9ad;
+    --hero-faint: #939a8c;
+    --hero-eyebrow: #c5c9bd;
+    --hero-line: #41463e;
+    --hero-orbit: rgb(240 242 222 / 12%);
+    --chip-bg: #2b211d;
+    --label-bg: rgb(48 36 31 / 88%);
+    --label-border: rgb(255 255 255 / 15%);
+    --label-text: #e7eadf;
     color: var(--ink);
+  }
+
+  .landing-page.light {
+    --hero-bg: var(--white-200);
+    --hero-text: var(--black-400);
+    --hero-muted: var(--black-100);
+    --hero-faint: var(--black-100);
+    --hero-eyebrow: var(--black-300);
+    --hero-line: var(--white-500);
+    --hero-orbit: rgb(0 0 0 / 10%);
+    --chip-bg: var(--white-400);
+    --label-bg: var(--white-100);
+    --label-border: var(--white-500);
+    --label-text: var(--black-400);
   }
 
   .hero-panel {
@@ -79,8 +103,8 @@
     overflow: hidden;
     isolation: isolate;
     padding: clamp(2rem, 5vw, 4.5rem);
-    background: #171311;
-    color: #f6f6ef;
+    background: var(--hero-bg);
+    color: var(--hero-text);
   }
 
   .hero-panel::before {
@@ -111,7 +135,7 @@
     align-items: center;
     gap: 0.65rem;
     margin-bottom: 1.6rem;
-    color: #c5c9bd;
+    color: var(--hero-eyebrow);
   }
 
   .eyebrow-dot,
@@ -140,7 +164,7 @@
   .hero-description {
     max-width: 440px;
     margin: 1.6rem 0 1.8rem;
-    color: #b4b9ad;
+    color: var(--hero-muted);
     font-size: 1rem;
     line-height: 1.75;
   }
@@ -157,7 +181,7 @@
     align-items: center;
     gap: 0.55rem;
     margin-top: 1.5rem;
-    color: #939a8c;
+    color: var(--hero-faint);
     font-size: 0.76rem;
   }
 
@@ -181,7 +205,7 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    border: 1px solid rgb(240 242 222 / 12%);
+    border: 1px solid var(--hero-orbit);
     border-radius: 50%;
     transform: translate(-50%, -50%) rotate(-20deg);
   }
@@ -305,7 +329,7 @@
     place-items: center;
     margin-left: auto;
     border-radius: 50%;
-    background: #2b211d;
+    background: var(--chip-bg);
     color: var(--accent);
     font-size: 0.8rem;
   }
@@ -316,7 +340,7 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    color: #e7eadf;
+    color: var(--label-text);
     font-size: 0.55rem;
     white-space: nowrap;
   }
@@ -325,9 +349,9 @@
     top: -2%;
     right: 2%;
     padding: 0.7rem 0.85rem;
-    border: 1px solid rgb(255 255 255 / 15%);
+    border: 1px solid var(--label-border);
     border-radius: 999px;
-    background: rgb(48 36 31 / 88%);
+    background: var(--label-bg);
     transform: rotate(5deg);
   }
 
@@ -340,9 +364,9 @@
     bottom: -2%;
     left: -1%;
     padding: 0.7rem 0.85rem;
-    border: 1px solid rgb(255 255 255 / 15%);
+    border: 1px solid var(--label-border);
     border-radius: 999px;
-    background: rgb(48 36 31 / 88%);
+    background: var(--label-bg);
     transform: rotate(-4deg);
   }
 
