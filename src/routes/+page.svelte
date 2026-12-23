@@ -66,7 +66,7 @@
   .landing-page {
     --ink: #171a22;
     --accent: #ff3e00;
-    --hero-bg: #171311;
+    --hero-bg: var(--ss-default-theme);
     --hero-text: #f6f6ef;
     --hero-muted: #b4b9ad;
     --hero-faint: #939a8c;
@@ -81,7 +81,6 @@
   }
 
   .landing-page.light {
-    --hero-bg: var(--white-200);
     --hero-text: var(--black-400);
     --hero-muted: var(--black-100);
     --hero-faint: var(--black-100);
