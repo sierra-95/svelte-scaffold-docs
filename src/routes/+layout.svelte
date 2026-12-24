@@ -27,6 +27,8 @@
 			store.header = {
 				...store.header,
 				href: '/',
+				title: {text: '@sierra-95/svelte-scaffold'},
+				logo: { ...store.header.logo, src: "https://files.michaelmachohi.com/svelte-scaffold/svelte-scaffold.png" },
 				contentLeft: headerLeftContent,
 				contentRight: headerRightContent,
 			}
@@ -43,18 +45,7 @@
 	$effect(()=>{
 		if(browser){
 			layoutStore.update(store =>{
-				store.header = {
-					...store.header,
-					title: {text: '@sierra-95/svelte-scaffold'},
-					logo: {
-						...store.header.logo,
-						src: "https://files.michaelmachohi.com/svelte-scaffold/svelte-scaffold.png"
-					},
-				}
-				store.content = {
-					...store.content,
-					padding: isRoot ? '0px' : '20px'
-				}
+				store.content = { ...store.content, padding: isRoot ? '0px' : '20px' }
 				return store;
 			})
 		}
